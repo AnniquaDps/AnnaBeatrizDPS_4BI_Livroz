@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { id, data, hoje, inteiro } from '../backend/utils/http.js';
+import { avaliacao, distribuicao, visivel } from '../backend/services/leitura.js';
+import { ajustarDuracao, diaLocal } from '../backend/services/sessao.js';
+test('identificadores bigint preservam precisão', () => { assert.equal(id('9223372036854775807'), '9223372036854775807'); assert.throws(() => id('9223372036854775808')); assert.throws(() => id(9007199254740992)); assert.throws(() => id('1 OR 1=1')); });
+test('data civil brasileira e limites', () => { assert.equal(data(hoje()), hoje()); assert.throws(() => data('2025-02-30')); assert.throws(() => data('2999-01-01')); assert.equal(diaLocal('2025-04-10T02:30:00Z'), '2025-04-09'); });
+test('distribuição consolida dias e exige soma correta', () => { assert.deepEqual(distribuicao([{ data: '2020-01-02', quantidade: 3 }, { data: '2020-01-01', quantidade: 5 }, { data: '2020-01-02', quantidade: 2 }], 10, hoje()), [{ data: '2020-01-01', quantidade: 5 }, { data: '2020-01-02', quantidade: 5 }]); assert.throws(() => distribuicao([{ data: hoje(), quantidade: 1 }], 2, hoje())); assert.throws(() => distribuicao([{ data: hoje(), quantidade: 1 }], 0, hoje())); assert.deepEqual(distribuicao([], 0, hoje()), []); });
+test('avaliação usa meias estrelas e fica oculta ao reabrir', () => { assert.equal(avaliacao(4.5), 4.5); assert.throws(() => avaliacao(4.2)); assert.throws(() => avaliacao(0)); assert.deepEqual(visivel({ status: 'em_andamento', avaliacao: 4.5, resenha: 'x' }), { status: 'em_andamento', avaliacao: null, resenha: null }); assert.equal(visivel({ status: 'concluida', avaliacao: 4.5 }).avaliacao, 4.5); });
+test('duração corrigida preserva pausas', () => { const g = [{ inicio: new Date('2020-01-01T00:00:00Z'), fim: new Date('2020-01-01T00:10:00Z') }, { inicio: new Date('2020-01-01T00:15:00Z'), fim: new Date('2020-01-01T00:25:00Z') }]; const r = ajustarDuracao(g, 2400); assert.equal(r.reduce((n, x) => n + (x.fim - x.inicio), 0), 2400000); assert.equal(r[1].inicio - r[0].fim, 300000); assert.equal(+r[0].inicio, +g[0].inicio); assert.throws(() => ajustarDuracao(g, -1)); });
+test('inteiros não aceitam coerção', () => { assert.equal(inteiro(2, 0, 2), 2); assert.throws(() => inteiro('2')); assert.throws(() => inteiro(1.5)); });
