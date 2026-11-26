@@ -1,6 +1,0 @@
-import {vazio} from '../ui.js';
-import {atualizarTimer} from '../timer.js';
-const routes={lar:['lar','home'],estante:['estante','shelf'],ceu:['ceu','shelf'],livro:['livro','details'],leitura:['leitura','reading'],estatisticas:['estatisticas','statistics'],objetivos:['objetivos','goals'],emprestimos:['emprestimos','loans'],pessoas:['pessoas','people'],arquivados:['arquivados','archives'],avisos:['avisos','notices'],cronometro:null};
-let seq=0;
-export function cancelarNavegacao(){seq++;}
-export async function renderPage(route,root){const token=++seq;const [name,id]=route.split('/');try{const response=await fetch(`/pages/${name}.html`);if(!response.ok)throw Error('Não foi possível carregar a página.');const markup=await response.text();if(token!==seq)return;const template=document.createElement('template');template.innerHTML=markup;const section=template.content.firstElementChild;root.replaceChildren(section);if(name==='cronometro'){atualizarTimer();return;}const [module,fn]=routes[name];const js=await import(`./${module}.js`);if(token!==seq)return;await js[fn](section.querySelector('[data-conteudo]')||section,id||(['estante','ceu'].includes(name)?name:undefined));}catch(e){if(token===seq)root.append(vazio(e.message));}}

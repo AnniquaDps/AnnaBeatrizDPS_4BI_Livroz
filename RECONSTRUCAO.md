@@ -1,1 +1,0 @@
-Etapa 1: login e cadastro independentes, Lar inicial independente. Demais telas ficam acessíveis pelo legado.html durante migração. Preserve .env local. Execute npm install e npm run dev na raiz. Não execute novamente o schema. Sem teste real PostgreSQL nesta entrega.
