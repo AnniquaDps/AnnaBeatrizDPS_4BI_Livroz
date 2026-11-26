@@ -1,0 +1,80 @@
+/* ==================================================
+   PROGRESSO DA LEITURA
+   ================================================== */
+
+.progresso-leitura {
+    margin-bottom: 32px;
+}
+
+.progresso-leitura h2 {
+    margin-bottom: 16px;
+}
+
+#barra-progresso {
+    margin-bottom: 12px;
+}
+
+#paginas-leitura,
+#ritmo-leitura {
+    margin: 8px 0;
+}
+
+
+/* ==================================================
+   SEÇÕES DA LEITURA
+   ================================================== */
+
+.secao-leitura {
+    margin-top: 32px;
+}
+
+.secao-leitura h2 {
+    margin-bottom: 16px;
+}
+
+
+/* ==================================================
+   LISTAS DE REGISTROS
+   ================================================== */
+
+#lista-sessoes,
+#lista-dias,
+#lista-distribuicoes {
+    display: grid;
+    gap: 12px;
+}
+
+
+/* ==================================================
+   ANOTAÇÕES E REGISTROS DIÁRIOS
+   ================================================== */
+
+.secao-leitura summary {
+    cursor: pointer;
+}
+
+.secao-leitura details p {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==================================================
+   MENSAGENS DE ERRO
+   ================================================== */
+
+#erro-leitura:empty {
+    display: none;
+}
+
+#erro-leitura:not(:empty) {
+    padding: 12px 14px;
+    margin-bottom: 20px;
+
+    background-color: #173E70;
+    color: #F5F3E4;
+
+    border: 1px solid #476998;
+    border-left: 3px solid #E4D076;
+    border-radius: 8px;
+}

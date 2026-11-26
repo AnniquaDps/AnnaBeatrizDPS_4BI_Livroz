@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Leitura | LIVROZ</title>
+
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../menu/menu.css">
+    <link rel="stylesheet" href="./leitura.css">
+</head>
+
+<body>
+
+    <a class="skip" href="#conteudo">Ir ao conteúdo</a>
+
+    <div id="app">
+
+        <!-- MENU LATERAL -->
+
+        <div id="menu-lateral"></div>
+
+
+        <!-- ÁREA PRINCIPAL -->
+
+        <div class="workspace">
+
+            <header class="topo">
+
+                <span>Minha biblioteca</span>
+
+                <button class="secundario" id="abrir-timer">
+                    Cronômetro
+                </button>
+
+            </header>
+
+
+            <main id="conteudo" tabindex="-1">
+
+                <p id="erro-leitura" role="alert"></p>
+
+                <section class="pagina" data-pagina="leitura" hidden>
+
+                    <!-- CABEÇALHO -->
+
+                    <header>
+
+                        <h1 id="titulo-leitura">Leitura</h1>
+
+                        <p class="muted" id="status-leitura"></p>
+
+                    </header>
+
+
+                    <!-- PROGRESSO DA LEITURA -->
+
+                    <article class="card progresso-leitura">
+
+                        <h2>Progresso</h2>
+
+                        <div id="barra-progresso"></div>
+
+                        <p class="muted" id="paginas-leitura"></p>
+
+                        <p class="muted" id="ritmo-leitura"></p>
+
+                        <div class="toolbar">
+
+                            <button
+                                class="primario"
+                                id="iniciar-cronometro"
+                                type="button"
+                                hidden
+                            >
+                                Iniciar cronômetro
+                            </button>
+
+                            <button
+                                id="alterar-status"
+                                type="button"
+                                hidden
+                            >
+                                Pausar leitura
+                            </button>
+
+                            <button
+                                id="atualizar-progresso"
+                                type="button"
+                            >
+                                Atualizar progresso
+                            </button>
+
+                            <button
+                                id="avaliar-leitura"
+                                type="button"
+                                hidden
+                            >
+                                Avaliação e resenha
+                            </button>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- HISTÓRICO DAS SESSÕES -->
+
+                    <section class="secao-leitura">
+
+                        <h2>Sessões</h2>
+
+                        <div id="lista-sessoes"></div>
+
+                    </section>
+
+
+                    <!-- REGISTROS DIÁRIOS -->
+
+                    <section class="secao-leitura">
+
+                        <h2>Páginas por dia</h2>
+
+                        <div id="lista-dias"></div>
+
+                    </section>
+
+
+                    <!-- DISTRIBUIÇÕES DE PÁGINAS -->
+
+                    <section class="secao-leitura">
+
+                        <h2>Distribuições editáveis</h2>
+
+                        <div id="lista-distribuicoes"></div>
+
+                    </section>
+
+                </section>
+
+            </main>
+
+        </div>
+
+
+        <!-- CRONÔMETRO FLUTUANTE -->
+
+        <section
+            class="timer-flutuante"
+            id="timer-flutuante"
+            aria-label="Cronômetro flutuante"
+            hidden
+        ></section>
+
+    </div>
+
+
+    <!-- MODELO DE SESSÃO DE LEITURA -->
+
+    <template id="modelo-sessao">
+
+        <article class="card">
+
+            <p class="muted" data-informacoes></p>
+
+            <details>
+
+                <summary>Anotações</summary>
+
+                <p class="muted" data-nota></p>
+
+            </details>
+
+            <div class="toolbar">
+
+                <button type="button" data-corrigir>
+                    Corrigir
+                </button>
+
+                <button type="button" data-excluir>
+                    Excluir sessão
+                </button>
+
+            </div>
+
+        </article>
+
+    </template>
+
+
+    <!-- MODELO DE REGISTRO DIÁRIO -->
+
+    <template id="modelo-dia">
+
+        <details class="card">
+
+            <summary data-resumo></summary>
+
+            <div data-registros></div>
+
+        </details>
+
+    </template>
+
+
+    <!-- MODELO DE REGISTRO DE PÁGINAS -->
+
+    <template id="modelo-registro">
+
+        <p class="muted"></p>
+
+    </template>
+
+
+    <!-- MODELO DE DISTRIBUIÇÃO DE PÁGINAS -->
+
+    <template id="modelo-distribuicao">
+
+        <article class="card">
+
+            <p class="muted" data-informacoes></p>
+
+            <div class="toolbar">
+
+                <button type="button" data-corrigir>
+                    Corrigir distribuição
+                </button>
+
+                <button type="button" data-excluir>
+                    Excluir páginas
+                </button>
+
+            </div>
+
+        </article>
+
+    </template>
+
+
+    <!-- MENSAGENS DO SISTEMA -->
+
+    <div
+        class="mensagens"
+        id="mensagens"
+        role="status"
+        aria-live="polite"
+    ></div>
+
+
+    <!-- JANELA DE FORMULÁRIOS -->
+
+    <dialog id="modal" aria-labelledby="modal-titulo">
+
+        <div class="modal-head">
+
+            <h2 id="modal-titulo"></h2>
+
+            <button
+                id="modal-x"
+                type="button"
+                aria-label="Fechar"
+            >
+                &times;
+            </button>
+
+        </div>
+
+        <div id="modal-corpo"></div>
+
+        <footer id="modal-acoes"></footer>
+
+    </dialog>
+
+
+    <!-- JANELA DE CONFIRMAÇÃO -->
+
+    <dialog id="confirmacao" aria-labelledby="conf-titulo">
+
+        <h2 id="conf-titulo">Confirmar ação</h2>
+
+        <p id="conf-texto"></p>
+
+        <footer>
+
+            <button
+                class="secundario"
+                id="conf-nao"
+                type="button"
+            >
+                Cancelar
+            </button>
+
+            <button
+                class="primario"
+                id="conf-sim"
+                type="button"
+            >
+                Confirmar
+            </button>
+
+        </footer>
+
+    </dialog>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script type="module" src="./leitura.js"></script>
+
+</body>
+
+</html>

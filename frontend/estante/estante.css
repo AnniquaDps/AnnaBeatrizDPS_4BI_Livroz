@@ -1,0 +1,52 @@
+/* ==================================================
+   GRUPOS DE LIVROS
+   ================================================== */
+
+.grupo-livros {
+    margin-bottom: 32px;
+}
+
+.grupo-livros h2 {
+    margin-bottom: 16px;
+}
+
+
+/* ==================================================
+   CAMPO DE BUSCA
+   ================================================== */
+
+#busca {
+    width: 100%;
+    min-width: 220px;
+}
+
+
+/* ==================================================
+   CAMPO DE ORDENAÇÃO
+   ================================================== */
+
+#ordem {
+    min-width: 150px;
+}
+
+
+/* ==================================================
+   MENSAGENS DE ERRO
+   ================================================== */
+
+#erro-estante:empty {
+    display: none;
+}
+
+#erro-estante:not(:empty) {
+    padding: 12px 14px;
+
+    background-color: #173E70;
+    color: #F5F3E4;
+
+    border: 1px solid #476998;
+    border-left: 3px solid #E4D076;
+    border-radius: 8px;
+
+    margin-bottom: 20px;
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar | LIVROZ</title>
+    <link rel="stylesheet" href="../compartilhado/global.css">
+    <link rel="stylesheet" href="./login.css">
+</head>
+<body>
+    <main class="acesso">
+
+        <!-- LADO ESQUERDO: IDENTIDADE VISUAL -->
+
+        <section class="oceano" aria-label="Identidade LIVROZ">
+            <a class="marca" href="../index.html">livroz.</a>
+            <div class="chamada">
+                <p>ENTRE PÁGINAS E PROFUNDEZAS</p>
+                <h1>Um lugar para suas histórias.</h1>
+                <p>Mergulhe em novas leituras.</p>
+            </div>
+        </section>
+
+        <!-- LADO DIREITO: FORMULÁRIO DE LOGIN -->
+
+        <section class="painel">
+            <form id="form-acesso" novalidate>
+                <!-- Cabeçalho do formulário -->
+                <p class="kicker">SEU UNIVERSO LITERÁRIO</p>
+                <h2>Entrar</h2>
+
+                <!-- Campo de e-mail -->
+
+                <label for="email">E-mail<input id="email" name="email" type="email" autocomplete="email" maxlength="254" required></label>
+
+                <!-- Campo de senha -->
+
+                <label for="senha">Senha</label>
+                <div class="campo-senha">
+                    <input id="senha" name="senha" type="password" autocomplete="current-password" maxlength="256" required>
+
+                    <!-- Botão para visualizar a senha -->
+
+                    <button class="olho" type="button" aria-label="Mostrar senha" aria-pressed="false" aria-controls="senha">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                            <path class="risco" d="M3 3l18 18" hidden/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Mensagem de erro -->
+
+                <p id="erro" role="alert"></p>
+
+                <!-- Botão de entrada -->
+
+                <button type="submit">Entrar</button>
+
+                <!-- Redirecionamento para o cadastro -->
+
+                <a href="../cadastro/cadastro.html">
+                    Criar conta
+                </a>
+
+                <!-- Aviso caso o JavaScript esteja desativado -->
+
+                <noscript>
+                    Ative o JavaScript para acessar sua conta.
+                </noscript>
+            </form>
+        </section>
+    </main>
+
+    <!-- JAVASCRIPT -->
+
+    <script type="module" src="./login.js"></script>
+</body>
+</html>
