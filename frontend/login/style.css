@@ -1,0 +1,29 @@
+:root { --azul: #102b40; --azul-escuro: #0a2032; --dourado: #dfbd79; --creme: #f6f2e9; --texto: #203b4c; --suave: #526572; --borda: #deddd5; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--azul-escuro); color: var(--creme); font-family: Arial, sans-serif; }
+header { padding: 24px 36px; }
+.logo { font: bold 46px Georgia, serif; color: var(--creme); text-decoration: none; }
+.logo span { color: var(--dourado); }
+header p { margin: 5px 0; color: #b7c7d0; font-size: 13px; }
+main { flex: 1; display: grid; place-items: center; padding: 24px; }
+.painel { width: 100%; max-width: 440px; background: var(--creme); color: var(--texto); border-radius: 12px; padding: 36px; }
+.rotulo { font-size: 11px; letter-spacing: 1.5px; color: #795619; }
+h1 { font: normal 34px Georgia, serif; margin: 12px 0; }
+.descricao { color: var(--suave); line-height: 1.5; margin-bottom: 28px; }
+label { display: block; font-size: 14px; font-weight: bold; margin: 18px 0 8px; }
+input { width: 100%; padding: 13px; border: 1px solid var(--borda); border-radius: 6px; background: #fffdf8; color: var(--texto); font: inherit; }
+.campo-senha { position: relative; }
+.campo-senha input { padding-right: 48px; }
+#mostrar-senha { position: absolute; right: 5px; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 40px; height: 40px; border: 0; background: transparent; color: var(--suave); }
+[hidden] { display: none; }
+button { font: inherit; cursor: pointer; }
+a:not(.logo) { color: #795619; font-size: 14px; }
+.esqueceu { display: block; text-align: right; margin-top: 12px; }
+.entrar { width: 100%; padding: 14px; background: var(--dourado); color: var(--azul-escuro); border: 0; border-radius: 6px; font-weight: bold; }
+.entrar:hover { background: #f0d39a; }
+.entrar:disabled { opacity: .65; cursor: wait; }
+#mensagem { color: #9a372c; font-size: 14px; line-height: 1.4; }
+nav { text-align: center; margin-top: 24px; }
+footer { text-align: center; padding: 20px; color: #b7c7d0; font-size: 12px; }
+:focus-visible { outline: 3px solid #b17e28; outline-offset: 3px; }
+@media (max-width: 480px) { header { padding: 20px 24px; } main { padding: 16px; } .painel { padding: 25px; } h1 { font-size: 29px; } }

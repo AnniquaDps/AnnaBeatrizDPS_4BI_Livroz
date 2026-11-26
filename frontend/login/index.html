@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | LIVROZ</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header><a class="logo" href="index.html">livroz<span>.</span></a><p>Sua biblioteca pessoal</p></header>
+    <main>
+        <section class="painel" aria-labelledby="titulo">
+            <p class="rotulo">SUA BIBLIOTECA PARTICULAR</p>
+            <h1 id="titulo">Bem-vindo de volta.</h1>
+            <p class="descricao">Entre para acessar seu universo literário.</p>
+            <form id="form-login">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" placeholder="seu@email.com" autocomplete="username" required>
+                <label for="senha">Senha</label>
+                <div class="campo-senha">
+                    <input type="password" id="senha" name="senha" placeholder="Digite sua senha" autocomplete="current-password" required>
+                    <button type="button" id="mostrar-senha" aria-label="Mostrar senha" title="Mostrar senha">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path id="risco" d="M3 3l18 18" hidden/></svg>
+                    </button>
+                </div>
+                <a class="esqueceu" href="../recuperar-senha/index.html">Esqueceu a senha?</a>
+                <p id="mensagem" role="status" aria-live="polite"></p>
+                <button class="entrar" type="submit">Entrar</button>
+            </form>
+            <nav aria-label="Cadastro"><a href="../cadastro/index.html">Não possui cadastro?</a></nav>
+        </section>
+    </main>
+    <footer>LIVROZ · Nome completo · Turma · 2026</footer>
+</body>
+</html>

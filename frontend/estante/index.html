@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estante | livroz.</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+<aside class="sidebar">
+        <header><a class="logo" href="../lar/index.html">livroz<span>.</span></a><p>Sua biblioteca pessoal</p></header>
+        <nav aria-label="Menu principal">
+            <a href="../lar/index.html">Lar</a>
+            <a href="index.html" aria-current="page">Estante</a>
+            <a href="../ceu/index.html">Céu</a>
+            <span class="indisponivel">Estatísticas <small>Em breve</small></span>
+            <span class="indisponivel">Objetivos <small>Em breve</small></span>
+            <span class="indisponivel">Empréstimos <small>Em breve</small></span>
+            <a href="../arquivados/index.html">Arquivados</a>
+        </nav>
+        <button id="sair" type="button">Sair da conta</button>
+    </aside>
+    <div class="conteudo">
+        <main>
+            <header class="topo">MINHA BIBLIOTECA / ESTANTE</header>
+            <section class="cabecalho">
+                <div><p class="rotulo">SEU ACERVO PESSOAL</p><h1>Minha Estante.</h1><p>Organize as histórias que fazem parte da sua biblioteca.</p></div>
+                <a class="botao" href="../cadastro-livro/index.html?destino=estante">+ Cadastrar livro</a>
+            </section>
+            <section aria-label="Busca e ordenação" class="filtros">
+                <label>Buscar livro<input id="busca" type="search" placeholder="Título ou autor"></label>
+                <label>Ordenar por<select id="ordem"><option value="titulo">Título (A–Z)</option><option value="autor">Autor (A–Z)</option><option value="recente">Cadastro mais recente</option><option value="antigo">Cadastro mais antigo</option></select></label>
+                <label>Formato<select id="formato"><option value="todos">Todos</option><option value="fisico">Físico</option><option value="virtual">Virtual</option></select></label>
+            </section>
+            <div class="resumo"><p id="total" aria-live="polite"></p><button id="recarregar" type="button" hidden>Tentar novamente</button></div>
+            <p id="mensagem" role="status">Carregando livros...</p>
+            <div id="acervo" hidden>
+                <section class="prateleira"><h2>Lendo <span id="total-lendo"></span></h2><p class="descricao">Leituras em andamento e pausadas.</p><div class="livros" id="lendo"></div></section>
+                <section class="prateleira"><h2>Não lido <span id="total-nao-lido"></span></h2><p class="descricao">Histórias que ainda esperam por você.</p><div class="livros" id="nao-lido"></div></section>
+                <section class="prateleira"><h2>Concluído <span id="total-concluido"></span></h2><p class="descricao">Histórias que você já terminou.</p><div class="livros" id="concluido"></div></section>
+            </div>
+            <template id="modelo-livro">
+                <a class="livro"><div class="capa"><span>Sem capa</span><img alt="" hidden></div><div class="dados"><h3></h3><p class="autor"></p><p class="detalhes"></p><p class="situacao"></p><progress max="100" hidden></progress></div></a>
+            </template>
+        </main>
+        <footer>LIVROZ · [Nome completo] · [Turma] · 2026</footer>
+    </div>
+</body>
+</html>
