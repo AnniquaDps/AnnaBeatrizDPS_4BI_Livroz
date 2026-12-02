@@ -4,7 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Estante | livroz.</title>
+    <link rel="stylesheet" href="../assets/css/tema.css">
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/sidebar.css">
+    <link rel="stylesheet" href="../assets/css/componentes.css">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../assets/css/responsivo.css">
+    <script src="../assets/js/sidebar.js" defer></script>
     <script src="script.js" defer></script>
 </head>
 <body>
@@ -14,9 +20,9 @@
             <a href="../lar/index.html">Lar</a>
             <a href="index.html" aria-current="page">Estante</a>
             <a href="../ceu/index.html">Céu</a>
-            <span class="indisponivel">Estatísticas <small>Em breve</small></span>
-            <span class="indisponivel">Objetivos <small>Em breve</small></span>
-            <span class="indisponivel">Empréstimos <small>Em breve</small></span>
+            <a href="../estatisticas/index.html">Estatísticas</a>
+            <a href="../objetivos/index.html">Objetivos</a>
+            <a href="../emprestimos/index.html">Empréstimos</a>
             <a href="../arquivados/index.html">Arquivados</a>
         </nav>
         <button id="sair" type="button">Sair da conta</button>
@@ -26,14 +32,14 @@
             <header class="topo">MINHA BIBLIOTECA / ESTANTE</header>
             <section class="cabecalho">
                 <div><p class="rotulo">SEU ACERVO PESSOAL</p><h1>Minha Estante.</h1><p>Organize as histórias que fazem parte da sua biblioteca.</p></div>
-                <a class="botao" href="../cadastro-livro/index.html?destino=estante">+ Cadastrar livro</a>
+                <a class="btn btn-primario" href="../cadastro-livro/index.html?destino=estante">+ Cadastrar livro</a>
             </section>
-            <section aria-label="Busca e ordenação" class="filtros">
-                <label>Buscar livro<input id="busca" type="search" placeholder="Título ou autor"></label>
-                <label>Ordenar por<select id="ordem"><option value="titulo">Título (A–Z)</option><option value="autor">Autor (A–Z)</option><option value="recente">Cadastro mais recente</option><option value="antigo">Cadastro mais antigo</option></select></label>
-                <label>Formato<select id="formato"><option value="todos">Todos</option><option value="fisico">Físico</option><option value="virtual">Virtual</option></select></label>
+            <section aria-label="Busca e ordenação" class="filtros filtros-estante">
+                <label class="campo">Buscar livro<input id="busca" type="search" placeholder="Título ou autor"></label>
+                <label class="campo">Ordenar por<select id="ordem"><option value="titulo">Título (A–Z)</option><option value="autor">Autor (A–Z)</option><option value="recente">Cadastro mais recente</option><option value="antigo">Cadastro mais antigo</option></select></label>
+                <label class="campo">Formato<select id="formato"><option value="todos">Todos</option><option value="fisico">Físico</option><option value="virtual">Virtual</option></select></label>
             </section>
-            <div class="resumo"><p id="total" aria-live="polite"></p><button id="recarregar" type="button" hidden>Tentar novamente</button></div>
+            <div class="resumo"><p id="total" aria-live="polite"></p><button id="recarregar" class="btn btn-secundario" type="button" hidden>Tentar novamente</button></div>
             <p id="mensagem" role="status">Carregando livros...</p>
             <div id="acervo" hidden>
                 <section class="prateleira"><h2>Lendo <span id="total-lendo"></span></h2><p class="descricao">Leituras em andamento e pausadas.</p><div class="livros" id="lendo"></div></section>
@@ -44,7 +50,7 @@
                 <a class="livro"><div class="capa"><span>Sem capa</span><img alt="" hidden></div><div class="dados"><h3></h3><p class="autor"></p><p class="detalhes"></p><p class="situacao"></p><progress max="100" hidden></progress></div></a>
             </template>
         </main>
-        <footer>LIVROZ · [Nome completo] · [Turma] · 2026</footer>
+        <footer>LIVROZ · Anna Beatriz DPS · M32 · 2026</footer>
     </div>
 </body>
 </html>

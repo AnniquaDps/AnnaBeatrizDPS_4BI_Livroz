@@ -1,0 +1,35 @@
+/* Calendário e gráficos compartilhados — Oceano bioluminescente.
+   Valores de fallback mantêm o componente legível em Estatísticas. */
+.frequencia { color-scheme:dark; color:var(--texto,#eef0fc); background:radial-gradient(ellipse at top right,#202d58 0%,var(--superficie,#151f3d) 65%); border:1px solid var(--borda,#253455); border-radius:20px; padding:clamp(14px,3vw,32px); margin:24px 0; min-width:0; }
+.frequencia h2,.frequencia h3 { color:var(--texto,#eef0fc); font-family:Georgia,serif; }
+.frequencia .cal-controles { display:grid; grid-template-columns:1fr minmax(0,2fr) 1fr; gap:8px; align-items:center; max-width:640px; margin:20px auto 12px; }
+.frequencia .cal-controles strong { text-align:center; text-transform:capitalize; color:#caa9f3; font-size:clamp(14px,2vw,20px); }
+.frequencia button { font:inherit; border:1px solid #40527d; border-radius:10px; background:#10162f; color:#eef0fc; padding:8px; cursor:pointer; min-width:0; }
+.frequencia button:disabled { opacity:.4; cursor:default; }
+.frequencia button:not(:disabled):hover { border-color:#caa9f3; box-shadow:0 0 12px #7997e633; }
+.frequencia button:focus-visible { outline:2px solid #caa9f3; outline-offset:3px; }
+.frequencia .cal-grade { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:clamp(4px,1vw,10px); max-width:640px; margin:16px auto; text-align:center; }
+.frequencia .cal-grade > span { color:#a6b3d3; font-size:12px; align-self:center; }
+.frequencia .cal-dia { position:relative; min-height:44px; aspect-ratio:1.3; padding:4px 0; border:1px solid #253455; background:#10162f; font-variant-numeric:tabular-nums; }
+.frequencia .cal-dia.ativo { background:linear-gradient(145deg,#7997e6,#caa9f3); color:#080c20; font-weight:700; box-shadow:0 0 14px #7997e633; }
+.frequencia .cal-dia.hoje { border:2px solid #7997e6; }
+.frequencia .cal-dia.ativo.hoje { border-color:#eef0fc; }
+.frequencia .cal-dia[aria-pressed=true] { outline:2px solid #caa9f3; outline-offset:2px; }
+.frequencia .cal-dia:disabled { background:transparent; }
+.frequencia .cal-legenda { font-size:13px; color:#a6b3d3; text-align:center; }
+.frequencia .cal-detalhe,.frequencia .cal-resumo { background:#10162f; border:1px solid #253455; border-radius:12px; padding:14px; margin:12px 0; overflow-wrap:anywhere; }
+.frequencia .cal-resumo { color:#caa9f3; }
+.frequencia .grafico-linha { display:grid; grid-template-columns:75px minmax(0,1fr) minmax(90px,auto); gap:8px; align-items:center; margin:8px 0; font-size:13px; }
+.frequencia .grafico-trilho { background:#253455; height:14px; border-radius:8px; overflow:hidden; }
+.frequencia .grafico-barra { background:linear-gradient(90deg,#206abc,#7997e6); height:100%; border-radius:8px; }
+.frequencia .grafico-tempo .grafico-barra { background:linear-gradient(90deg,#7997e6,#caa9f3); }
+.frequencia .grafico-lista { max-height:360px; overflow:auto; }
+.frequencia a { color:#caa9f3; text-decoration:underline; text-underline-offset:3px; }
+@media(max-width:480px) { .frequencia .cal-controles button { font-size:11px; padding:6px 3px; } .frequencia .cal-dia { min-height:36px; aspect-ratio:auto; font-size:13px; } .frequencia .grafico-linha { grid-template-columns:50px minmax(0,1fr) 82px; font-size:11px; } }
+
+/* Fundo fotografico do calendario: camada escura de 75%. */
+#frequencia-leitura.frequencia {
+  background: linear-gradient(rgba(16,22,47,.75),rgba(16,22,47,.75)), url('../assets/imagens/aguas-vivas-calendario.jpg') center / cover no-repeat;
+}
+#frequencia-leitura .cal-dia:not(.ativo):not(:disabled) { background:rgba(16,22,47,.65); }
+#frequencia-leitura .cal-detalhe, #frequencia-leitura .cal-resumo { background:rgba(16,22,47,.85); }

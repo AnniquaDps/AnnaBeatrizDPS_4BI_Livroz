@@ -1,0 +1,25 @@
+/* LIVROZ — Cronômetro */
+main {max-width: 1000px;}
+.topo {color:var(--texto-secundario); font-size:13px;}
+#voltar {color:var(--periwinkle);}
+main h1 {font-size:clamp(28px,4vw,42px);}
+main section {background:var(--superficie);border:1px solid var(--borda);border-radius:var(--raio-grande);padding:clamp(16px,3vw,32px);margin:24px 0;}
+#controle {text-align:center;}
+#titulo {font-size:clamp(20px,3vw,30px);overflow-wrap:anywhere;}
+#estado {color:var(--phlox);}
+.mostrador {width:min(100%,340px);aspect-ratio:1;margin:24px auto;display:flex;flex-direction:column;justify-content:center;align-items:center;border:3px solid var(--periwinkle);border-radius:50%;background:radial-gradient(circle,var(--phthalo),var(--sidebar) 75%);box-shadow:var(--brilho-azul),inset 0 0 35px rgba(121,151,230,.1);}
+.mostrador .rotulo {font-size:11px;letter-spacing:2px;color:var(--texto-secundario);}
+#relogio {font-size:clamp(24px,7vw,58px);font-variant-numeric:tabular-nums;line-height:1.2;margin:12px 0;color:var(--texto);}
+#acoes {display:flex;justify-content:center;gap:10px;flex-wrap:wrap;}
+main form {max-width:560px;margin:24px auto 0;text-align:left;}
+main label {display:block;margin:12px 0;color:var(--texto-secundario);}
+main input,main textarea {display:block;width:100%;padding:12px;margin-top:6px;background:var(--sidebar);color:var(--texto);border:1px solid var(--borda);border-radius:var(--raio-medio);font:inherit;}
+main button {background:var(--atlantis);color:white;border:1px solid transparent;border-radius:var(--raio-medio);padding:12px 18px;cursor:pointer;margin:4px;font:inherit;}
+main button:hover:not(:disabled) {background:var(--superficie-ativa);border-color:var(--periwinkle);}
+main button:disabled {opacity:.5;cursor:default;}
+#aviso {color:var(--alerta);}
+#historico article {padding:16px;margin:12px 0;background:var(--sidebar);border:1px solid var(--borda);border-radius:var(--raio-medio);overflow-wrap:anywhere;}
+#historico h3 {color:var(--phlox);}
+#ritmo,main form p {color:var(--texto-secundario);}
+.sidebar .menu-links {display:block;}
+@media(max-width:480px){.mostrador {width:min(100%,250px);} #relogio {font-size:clamp(22px,8vw,42px);} main button {max-width:100%;}}

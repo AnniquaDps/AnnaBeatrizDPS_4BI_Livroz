@@ -1,0 +1,20 @@
+.preferencias .pref-grade { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr)); gap:14px; margin:16px 0; }
+.preferencias .pref-bloco { border:1px solid currentColor; border-radius:8px; padding:16px; min-width:0; }
+.preferencias .pref-bloco h3 { margin:0 0 12px; }
+.preferencias .pref-lista { max-height:350px; overflow:auto; }
+.preferencias .pref-linha { margin:10px 0; }
+.preferencias .pref-rotulo { display:flex; justify-content:space-between; align-items:baseline; gap:10px; overflow-wrap:anywhere; }
+.preferencias .pref-rotulo strong { flex-shrink:0; }
+.preferencias .pref-trilho { height:10px; border-radius:6px; background:rgba(127,127,127,.25); overflow:hidden; margin-top:5px; }
+.preferencias .pref-barra { height:100%; background:linear-gradient(90deg,#206abc,#7997e6,#caa9f3); border-radius:6px; }
+.preferencias .pref-observacao { font-size:.85em; }
+.preferencias .pref-numero { font-size:2rem; }
+
+/* Conquistas e preferências — Oceano bioluminescente */
+.preferencias .pref-bloco { background:var(--sidebar,#10162f); border:1px solid var(--borda,#253455); border-radius:var(--raio-medio,12px); padding:clamp(16px,2vw,24px); }
+.preferencias .pref-bloco h3 { font-size:1rem; color:var(--texto-secundario,#a6b3d3); }
+.preferencias .pref-numero { display:block; color:var(--phlox,#caa9f3); font-variant-numeric:tabular-nums; line-height:1.25; }
+.preferencias .pref-observacao { color:var(--texto-secundario,#a6b3d3); }
+.preferencias .pref-trilho { background:var(--superficie-ativa,#253455); }
+#resumo-literario .pref-grade { grid-template-columns:repeat(3,minmax(0,1fr)); }
+@media(max-width:768px) { #resumo-literario .pref-grade { grid-template-columns:1fr; } }

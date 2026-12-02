@@ -1,0 +1,315 @@
+
+/* =========================================
+   LIVROZ — MENU LATERAL
+========================================= */
+
+.sidebar {
+    position: sticky;
+    top: 0;
+
+    width: var(--sidebar-largura);
+    height: 100vh;
+    height: 100dvh;
+    flex-shrink: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+
+    padding: 28px 16px;
+
+    background: var(--sidebar);
+    border-right: 1px solid var(--borda);
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    z-index: 100;
+    transition: width var(--transicao);
+}
+
+/* IDENTIDADE VISUAL */
+
+.sidebar header {
+    position: relative;
+    padding: 0 8px;
+}
+
+.sidebar .logo {
+    display: inline-block;
+    color: var(--texto);
+
+    font-family: var(--fonte-titulo);
+    font-size: 42px;
+    font-weight: bold;
+    line-height: 1.2;
+    letter-spacing: -2px;
+
+    white-space: nowrap;
+}
+
+.sidebar .logo span {
+    color: var(--phlox);
+}
+
+.sidebar header p {
+    margin: 8px 0 0;
+    color: var(--texto-secundario);
+    font-size: 12px;
+}
+
+/* BOTÃO DE RECOLHIMENTO */
+
+.sidebar-toggle {
+    display: grid;
+    place-items: center;
+
+    width: 32px;
+    height: 32px;
+
+    margin-left: auto;
+
+    background: transparent;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-pequeno);
+
+    color: var(--periwinkle);
+    transition: var(--transicao);
+}
+
+.sidebar-toggle:hover {
+    background: var(--superficie-ativa);
+    color: var(--phlox);
+}
+
+/* NAVEGAÇÃO */
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.menu-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.menu-titulo {
+    margin: 0 0 6px;
+    padding: 0 10px;
+
+    color: var(--texto-secundario);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+.sidebar nav a,
+.sidebar nav .indisponivel {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+
+    min-height: 44px;
+    padding: 11px 12px;
+
+    border-radius: var(--raio-pequeno);
+
+    color: var(--texto-secundario);
+    font-size: 14px;
+
+    white-space: nowrap;
+    transition: var(--transicao);
+}
+
+/* ÍCONES */
+
+.menu-icone {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+
+    color: var(--periwinkle);
+    stroke-width: 1.7;
+}
+
+/* EFEITO HOVER */
+
+.sidebar nav a:hover {
+    background: var(--superficie);
+    color: var(--texto);
+}
+
+.sidebar nav a:hover .menu-icone {
+    color: var(--phlox);
+}
+
+/* PÁGINA SELECIONADA */
+
+.sidebar nav a[aria-current="page"] {
+    background: var(--superficie-ativa);
+    color: var(--phlox);
+    font-weight: 600;
+}
+
+.sidebar nav a[aria-current="page"]::before {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    top: 9px;
+    bottom: 9px;
+
+    width: 3px;
+    border-radius: 4px;
+
+    background: var(--phlox);
+    box-shadow: var(--brilho-lilas);
+}
+
+.sidebar nav a[aria-current="page"] .menu-icone {
+    color: var(--phlox);
+}
+
+/* FUNCIONALIDADES FUTURAS */
+
+.sidebar nav .indisponivel {
+    opacity: 0.55;
+    cursor: default;
+}
+
+.sidebar .indisponivel small {
+    margin-left: auto;
+    font-size: 9px;
+}
+
+/* DECORAÇÃO OCEÂNICA */
+
+.sidebar-decoracao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-top: auto;
+    padding: 12px;
+    pointer-events: none;
+}
+
+.sidebar-decoracao img {
+    width: 100%;
+    max-width: 150px;
+    height: auto;
+
+    opacity: 0.8;
+    filter: drop-shadow(
+        0 0 15px rgba(121, 151, 230, 0.25)
+    );
+}
+
+/* ENCERRAR SESSÃO */
+
+.sidebar #sair {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+
+    width: 100%;
+    min-height: 44px;
+    margin-top: auto;
+    padding: 12px;
+
+    background: transparent;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-pequeno);
+
+    color: var(--texto-secundario);
+    font-size: 14px;
+    transition: var(--transicao);
+}
+
+.sidebar #sair:hover {
+    background: var(--superficie);
+    border-color: var(--verbena);
+    color: var(--phlox);
+}
+
+/* MENU RECOLHIDO */
+
+body.menu-recolhido .sidebar {
+    width: var(--sidebar-recolhida);
+    padding: 24px 10px;
+}
+
+body.menu-recolhido .sidebar header {
+    padding: 0;
+}
+
+body.menu-recolhido .sidebar .logo {
+    display: none;
+}
+
+body.menu-recolhido .sidebar header p,
+body.menu-recolhido .menu-titulo,
+body.menu-recolhido .menu-texto,
+body.menu-recolhido .indisponivel small,
+body.menu-recolhido .sidebar-decoracao {
+    display: none;
+}
+
+body.menu-recolhido .sidebar nav a,
+body.menu-recolhido .sidebar nav .indisponivel,
+body.menu-recolhido .sidebar #sair {
+    justify-content: center;
+    padding: 12px;
+}
+
+body.menu-recolhido .sidebar-toggle {
+    margin: 0 auto;
+}
+
+body.menu-recolhido .menu-icone {
+    width: 22px;
+    height: 22px;
+}
+
+/* FUNDO OCEÂNICO DO MENU */
+
+.sidebar {
+    background-color: var(--sidebar);
+
+    background-image:
+        linear-gradient(
+            to bottom,
+            var(--sidebar) 0%,
+            var(--sidebar) 45%,
+            rgba(16, 22, 47, 0.90) 60%,
+            rgba(16, 22, 47, 0.45) 85%,
+            rgba(16, 22, 47, 0.65) 100%
+        ),
+        url("../imagens/aguas-vivas-azuis.jpg");
+
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+}
+
+/* CONTRASTE DO BOTÃO DE SAIR */
+
+.sidebar #sair {
+    background: rgba(16, 22, 47, 0.80);
+    backdrop-filter: blur(8px);
+}
+
+/* MENU RECOLHIDO */
+
+body.menu-recolhido .sidebar {
+    background-image: none;
+    background-color: var(--sidebar);
+}

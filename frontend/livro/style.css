@@ -1,0 +1,46 @@
+/* LIVROZ — Ficha do livro */
+#voltar {display:inline-flex; color:var(--periwinkle); margin-bottom:12px;}
+#voltar:hover {color:var(--phlox); text-decoration:underline;}
+.ficha-cabecalho {display:flex; align-items:center; gap:clamp(20px,3vw,40px); padding:clamp(20px,3vw,36px); background:linear-gradient(125deg,var(--superficie),var(--phthalo)); border:1px solid var(--borda); border-radius:var(--raio-grande); box-shadow:var(--sombra-card);}
+.capa {width:clamp(160px,19vw,240px); aspect-ratio:2/3; flex-shrink:0; display:grid; place-items:center; position:relative; background:var(--sidebar); color:var(--texto-secundario); border-radius:var(--raio-medio); overflow:hidden;}
+.capa img {position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:var(--sidebar);}
+.resumo {flex:1; min-width:0; overflow-wrap:anywhere;}
+.resumo h1 {font-size:clamp(28px,3.5vw,46px); line-height:1.15; margin:10px 0 16px;}
+.resumo p {color:var(--texto-secundario); margin:8px 0;}
+.resumo .rotulo {color:var(--phlox); letter-spacing:2px; text-transform:uppercase; font-size:12px;}
+.painel {margin:24px 0;}
+.painel h2 {font-size:26px; margin:0 0 20px;}
+.painel h3 {margin:16px 0 8px;}
+.campos {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 24px; margin:0;}
+.campos > div {padding:12px 0; border-bottom:1px solid var(--borda);}
+.largo {grid-column:1/-1;}
+dt {color:var(--texto-secundario); font-size:13px;}
+dd {margin:5px 0 0; overflow-wrap:anywhere;}
+.texto-longo {white-space:pre-wrap; overflow-wrap:anywhere; color:var(--texto-secundario);}
+.botao,.secundario {display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:10px 16px; border:1px solid var(--borda); border-radius:var(--raio-medio); font:inherit; cursor:pointer; transition:var(--transicao);}
+.botao {background:var(--atlantis); color:white; font-weight:600; border-color:transparent;}
+.botao:hover {background:#2878cc;}
+.secundario {background:var(--sidebar); color:var(--periwinkle);}
+.secundario:hover {background:var(--superficie-ativa); color:var(--phlox); border-color:var(--periwinkle);}
+.acoes {display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap; margin-top:16px;}
+.resumo .acoes,.item .acoes {justify-content:flex-start;}
+.item,.exemplar {background:var(--sidebar); border:1px solid var(--borda); border-radius:var(--raio-medio); padding:20px; margin:14px 0; overflow-wrap:anywhere;}
+.item h3 {margin:0 0 10px; color:var(--phlox);}
+.item p {margin:6px 0; color:var(--texto-secundario);}
+.item progress {height:10px; margin:8px 0;}
+.item > button,#leituras > button {margin:8px 8px 0 0;}
+#mensagem,#modal-erro {white-space:pre-wrap;}
+#mensagem:empty,#modal-erro:empty {display:none;}
+#modal-erro {color:var(--erro);}
+dialog {width:min(680px,94vw); max-height:90vh; max-height:90dvh; overflow:auto; border:1px solid var(--borda); border-radius:var(--raio-grande); background:var(--superficie); color:var(--texto); padding:clamp(16px,3vw,28px); box-shadow:var(--sombra-card);}
+dialog::backdrop {background:rgba(8,12,32,.78); backdrop-filter:blur(4px);}
+.modal-topo {display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px;}
+.modal-topo h2 {margin:0;}
+#modal-campos label {display:flex; flex-direction:column; gap:7px; font-size:14px; font-weight:600; margin-bottom:14px;}
+#modal-campos input:not([type=checkbox]):not([type=radio]),#modal-campos select,#modal-campos textarea {width:100%; min-width:0; min-height:44px; padding:11px; border:1px solid var(--borda); border-radius:var(--raio-medio); color:var(--texto); background:var(--sidebar); font:inherit; font-weight:normal;}
+#modal-campos textarea {resize:vertical; min-height:100px;}
+#modal-campos small {color:var(--texto-secundario); font-weight:normal;}
+#modal-campos input:focus,#modal-campos select:focus,#modal-campos textarea:focus {outline:2px solid var(--periwinkle); outline-offset:2px;}
+button:disabled {opacity:.55; cursor:not-allowed;}
+@media(max-width:768px){.ficha-cabecalho{gap:20px;}.capa{width:160px;}.campos{gap:10px 16px;}#modal-campos input,#modal-campos select,#modal-campos textarea{font-size:16px;}}
+@media(max-width:600px){.ficha-cabecalho{flex-direction:column; align-items:center;}.capa{width:180px;}.resumo{width:100%;}.campos{grid-template-columns:1fr;}.resumo .acoes > button{flex:1 1 auto;}.item{padding:14px;}}

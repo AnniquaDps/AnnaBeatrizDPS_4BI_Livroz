@@ -1,0 +1,14 @@
+const express = require('express');
+const autenticar = require('../middlewares/authMiddleware.js');
+const c = require('../controllers/emprestimosController.js');
+const router = express.Router();
+router.use(autenticar);
+router.get('/pessoas',c.pessoas);
+router.post('/pessoas',c.criarPessoa);
+router.patch('/pessoas/:id',c.alterarPessoa);
+router.get('/exemplares',c.exemplares);
+router.get('/',c.listar);
+router.post('/',c.criar);
+router.get('/:id/eventos',c.eventos);
+router.patch('/:id',c.alterar);
+module.exports = router;

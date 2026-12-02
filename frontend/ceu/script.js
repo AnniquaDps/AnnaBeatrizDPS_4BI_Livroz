@@ -2,7 +2,6 @@
 const API_URL = 'http://localhost:3000';
 const busca = document.getElementById('busca');
 const ordem = document.getElementById('ordem');
-const desejo = document.getElementById('desejo');
 const formato = document.getElementById('formato');
 const mensagem = document.getElementById('mensagem');
 const acervo = document.getElementById('acervo');
@@ -32,20 +31,10 @@ function criarCartao(livro) {
             if (['http:', 'https:'].includes(url.protocol)) {
                 imagem.addEventListener('load', () => { imagem.hidden = false; }, { once: true });
                 imagem.addEventListener('error', () => { imagem.hidden = true; });
-                imagem.loading = 'lazy';
+                imagem.loading = 'eager';
                 imagem.src = url.href;
             }
         } catch { /* URL inválida: mantém o marcador Sem capa. */ }
-    }
-    // Os dois desejos são independentes: um livro pode ter ambos.
-    const marcadores = cartao.querySelector('.marcadores');
-    for (const [ativo, texto] of [[livro.quero_ler, 'Quero ler'], [livro.quero_comprar, 'Quero comprar']]) {
-        if (ativo) {
-            const marcador = document.createElement('span');
-            marcador.className = 'marcador';
-            marcador.textContent = texto;
-            marcadores.appendChild(marcador);
-        }
     }
     // A transferência só será confirmada após revisão na página Livro.
     cartao.querySelector('.mover').href = `../livro/index.html?id=${encodeURIComponent(livro.id_livro)}&acao=mover-estante`;
@@ -56,8 +45,7 @@ function exibirLivros() {
     const termo = normalizar(busca.value.trim());
     const filtrados = livros.filter(livro => {
         const corresponde = normalizar(livro.titulo).includes(termo) || normalizar(autores(livro)).includes(termo);
-        const desejos = { todos: true, ler: livro.quero_ler, comprar: livro.quero_comprar, ambos: livro.quero_ler && livro.quero_comprar, nenhum: !livro.quero_ler && !livro.quero_comprar };
-        return corresponde && desejos[desejo.value] && (formato.value === 'todos' || livro.formato === formato.value);
+        return corresponde && (formato.value === 'todos' || livro.formato === formato.value);
     });
     filtrados.sort((a, b) => {
         if (ordem.value === 'recente') return new Date(b.criado_em) - new Date(a.criado_em);
@@ -104,7 +92,6 @@ async function carregarLivros() {
 busca.addEventListener('input', exibirLivros);
 ordem.addEventListener('change', exibirLivros);
 formato.addEventListener('change', exibirLivros);
-desejo.addEventListener('change', exibirLivros);
 recarregar.addEventListener('click', carregarLivros);
 document.getElementById('sair').addEventListener('click', async function () {
     this.disabled = true;

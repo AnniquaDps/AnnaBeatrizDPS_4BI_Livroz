@@ -1,0 +1,619 @@
+
+/* =========================================
+   LIVROZ — COMPONENTES COMPARTILHADOS
+   Oceano bioluminescente
+========================================= */
+
+/* =========================================
+   01. BOTÕES
+========================================= */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 42px;
+    padding: 10px 18px;
+
+    border: 1px solid transparent;
+    border-radius: var(--raio-medio);
+
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+
+    cursor: pointer;
+    transition: var(--transicao);
+}
+
+.btn svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+/* Botão principal */
+
+.btn-primario {
+    background: var(--atlantis);
+    color: #fff;
+}
+
+.btn-primario:hover {
+    background: #2878cc;
+    box-shadow: var(--brilho-azul);
+}
+
+/* Botão secundário */
+
+.btn-secundario {
+    background: transparent;
+    border-color: var(--periwinkle);
+    color: var(--periwinkle);
+}
+
+.btn-secundario:hover {
+    background: var(--superficie-ativa);
+    color: var(--phlox);
+    border-color: var(--phlox);
+}
+
+/* Botão de destaque */
+
+.btn-destaque {
+    background: var(--phlox);
+    color: var(--fundo);
+}
+
+.btn-destaque:hover {
+    background: #d8bef8;
+    box-shadow: var(--brilho-lilas);
+}
+
+/* Botão discreto */
+
+.btn-neutro {
+    background: var(--superficie);
+    border-color: var(--borda);
+    color: var(--texto-secundario);
+}
+
+.btn-neutro:hover {
+    background: var(--superficie-ativa);
+    color: var(--texto);
+}
+
+/* Ações destrutivas */
+
+.btn-perigo {
+    background: rgba(233, 154, 154, 0.08);
+    border-color: var(--erro);
+    color: var(--erro);
+}
+
+.btn-perigo:hover {
+    background: rgba(233, 154, 154, 0.18);
+}
+
+.btn:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   02. CARDS E PAINÉIS
+========================================= */
+
+.card,
+.painel {
+    min-width: 0;
+    padding: var(--espaco-lg);
+
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-grande);
+
+    box-shadow: var(--sombra-suave);
+}
+
+.card-interativo {
+    transition:
+        border-color var(--transicao),
+        box-shadow var(--transicao),
+        transform var(--transicao);
+}
+
+.card-interativo:hover {
+    border-color: var(--periwinkle);
+    box-shadow: var(--brilho-azul);
+    transform: translateY(-2px);
+}
+
+.card-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: var(--espaco-md);
+    margin-bottom: var(--espaco-lg);
+}
+
+.card-cabecalho h2,
+.card-cabecalho h3 {
+    margin: 0;
+}
+
+.card-rodape {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+
+    gap: var(--espaco-sm);
+    margin-top: var(--espaco-lg);
+    padding-top: var(--espaco-md);
+
+    border-top: 1px solid var(--borda);
+}
+
+
+/* =========================================
+   03. FORMULÁRIOS
+========================================= */
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-lg);
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-sm);
+
+    min-width: 0;
+}
+
+.campo label {
+    color: var(--texto);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.campo input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+.campo select,
+.campo textarea,
+.input {
+    width: 100%;
+    min-height: 44px;
+    padding: 12px 14px;
+
+    background: var(--sidebar);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-medio);
+
+    color: var(--texto);
+    font-size: 14px;
+
+    transition:
+        border-color var(--transicao),
+        box-shadow var(--transicao);
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder,
+.input::placeholder {
+    color: var(--texto-secundario);
+    opacity: 0.7;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus,
+.input:focus {
+    outline: none;
+    border-color: var(--periwinkle);
+    box-shadow: 0 0 0 3px rgba(121, 151, 230, 0.15);
+}
+
+.campo textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.campo select {
+    cursor: pointer;
+}
+
+.campo select option {
+    background: var(--sidebar);
+    color: var(--texto);
+}
+
+.campo small {
+    color: var(--texto-secundario);
+    font-size: 12px;
+}
+
+.campo [aria-invalid="true"] {
+    border-color: var(--erro);
+}
+
+.campo input:disabled,
+.campo select:disabled,
+.campo textarea:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"] {
+    accent-color: var(--periwinkle);
+}
+
+/* Campos lado a lado */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--espaco-lg);
+}
+
+.campo-completo {
+    grid-column: 1 / -1;
+}
+
+
+/* =========================================
+   04. BUSCA E FILTROS
+========================================= */
+
+.busca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 0 14px;
+
+    background: var(--sidebar);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-medio);
+
+    transition: var(--transicao);
+}
+
+.busca svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+
+    color: var(--periwinkle);
+}
+
+.busca input {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+
+    background: transparent;
+    border: none;
+    outline: none;
+
+    color: var(--texto);
+}
+
+.busca input::placeholder {
+    color: var(--texto-secundario);
+}
+
+.busca:focus-within {
+    border-color: var(--periwinkle);
+    box-shadow: var(--brilho-azul);
+}
+
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espaco-sm);
+}
+
+.filtro {
+    padding: 8px 16px;
+
+    background: var(--sidebar);
+    border: 1px solid var(--borda);
+    border-radius: 30px;
+
+    color: var(--texto-secundario);
+    font-size: 13px;
+
+    transition: var(--transicao);
+}
+
+.filtro:hover {
+    border-color: var(--periwinkle);
+    color: var(--texto);
+}
+
+.filtro.ativo,
+.filtro[aria-pressed="true"] {
+    background: var(--superficie-ativa);
+    border-color: var(--periwinkle);
+    color: var(--phlox);
+}
+
+
+/* =========================================
+   05. SITUAÇÕES DE LEITURA
+========================================= */
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 5px 10px;
+
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-lendo {
+    background: rgba(121, 151, 230, 0.12);
+    color: var(--periwinkle);
+}
+
+.status-concluido {
+    background: rgba(202, 169, 243, 0.12);
+    color: var(--phlox);
+}
+
+.status-nao-lido {
+    background: var(--superficie-ativa);
+    color: var(--texto-secundario);
+}
+
+.status-desejado {
+    background: rgba(179, 122, 212, 0.12);
+    color: var(--verbena);
+}
+
+.status-atrasado {
+    background: rgba(233, 154, 154, 0.12);
+    color: var(--erro);
+}
+
+
+/* =========================================
+   06. PROGRESSO DE LEITURA
+========================================= */
+
+.progresso {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.progresso-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    color: var(--texto-secundario);
+    font-size: 12px;
+}
+
+.progresso-percentual {
+    color: var(--phlox);
+    font-weight: 600;
+}
+
+.progresso-barra {
+    width: 100%;
+    height: 8px;
+
+    background: var(--superficie-ativa);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progresso-preenchimento {
+    height: 100%;
+    max-width: 100%;
+
+    background: var(--gradiente-oceano);
+    border-radius: 20px;
+
+    transition: width var(--transicao-lenta);
+}
+
+/* Elemento progress nativo */
+
+progress {
+    appearance: none;
+    width: 100%;
+    height: 8px;
+
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+
+    background: var(--superficie-ativa);
+}
+
+progress::-webkit-progress-bar {
+    background: var(--superficie-ativa);
+}
+
+progress::-webkit-progress-value {
+    background: var(--gradiente-oceano);
+    border-radius: 20px;
+}
+
+progress::-moz-progress-bar {
+    background: var(--gradiente-oceano);
+    border-radius: 20px;
+}
+
+
+/* =========================================
+   07. AVALIAÇÕES E FAVORITOS
+========================================= */
+
+.avaliacao {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.estrela {
+    padding: 3px;
+
+    background: transparent;
+    border: none;
+    color: var(--texto-secundario);
+
+    transition: var(--transicao);
+}
+
+.estrela.ativa,
+.estrela:hover {
+    color: var(--phlox);
+}
+
+.estrela.ativa svg {
+    fill: currentColor;
+}
+
+.favorito {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    background: transparent;
+    border: 1px solid var(--borda);
+    border-radius: 50%;
+
+    color: var(--verbena);
+    transition: var(--transicao);
+}
+
+.favorito:hover,
+.favorito.ativo {
+    background: rgba(179, 122, 212, 0.12);
+    border-color: var(--verbena);
+    box-shadow: var(--brilho-lilas);
+}
+
+.favorito.ativo svg {
+    fill: currentColor;
+}
+
+
+/* =========================================
+   08. MENSAGENS DO SISTEMA
+========================================= */
+
+.mensagem {
+    padding: 14px 16px;
+
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-medio);
+
+    color: var(--texto-secundario);
+    font-size: 14px;
+}
+
+.mensagem-sucesso {
+    border-color: var(--sucesso);
+    color: var(--sucesso);
+}
+
+.mensagem-erro {
+    border-color: var(--erro);
+    color: var(--erro);
+}
+
+.mensagem-alerta {
+    border-color: var(--alerta);
+    color: var(--alerta);
+}
+
+
+/* =========================================
+   09. ESTADOS VAZIOS
+========================================= */
+
+.estado-vazio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: var(--espaco-md);
+    min-height: 260px;
+    padding: var(--espaco-xl);
+
+    background: var(--superficie);
+    border: 1px dashed var(--borda);
+    border-radius: var(--raio-grande);
+
+    text-align: center;
+}
+
+.estado-vazio img {
+    width: 130px;
+    height: auto;
+    object-fit: contain;
+}
+
+.estado-vazio svg {
+    width: 42px;
+    height: 42px;
+    color: var(--periwinkle);
+}
+
+.estado-vazio h3 {
+    margin: 0;
+}
+
+.estado-vazio p {
+    max-width: 380px;
+    margin: 0;
+
+    color: var(--texto-secundario);
+    font-size: 14px;
+}
+
+
+/* =========================================
+   10. DIVISORES
+========================================= */
+
+.divisor {
+    width: 100%;
+    height: 1px;
+
+    margin: var(--espaco-lg) 0;
+
+    background: var(--borda);
+    border: none;
+}
+

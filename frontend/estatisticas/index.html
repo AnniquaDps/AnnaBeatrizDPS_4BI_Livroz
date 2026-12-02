@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Estatísticas | livroz.</title>
+    <link rel="stylesheet" href="../assets/css/tema.css">
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/sidebar.css">
+    <link rel="stylesheet" href="../assets/css/componentes.css">
+    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="../comum/frequencia.css">
+    <script src="../comum/frequencia.js" defer></script>
+    <link rel="stylesheet" href="../comum/preferencias.css">
+    <script src="../comum/preferencias.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../assets/css/responsivo.css">
+    <script src="../assets/js/sidebar.js" defer></script>
+</head>
+<body>
+    <aside class="sidebar">
+        <header><a class="logo" href="../lar/index.html">livroz<span>.</span></a><p>Sua biblioteca pessoal</p></header>
+        <nav aria-label="Menu principal">
+            <a href="../lar/index.html">Lar</a>
+            <a href="../estante/index.html">Estante</a>
+            <a href="../ceu/index.html">Céu</a>
+            <a href="index.html" aria-current="page">Estatísticas</a>
+            <a href="../objetivos/index.html">Objetivos</a>
+            <a href="../emprestimos/index.html">Empréstimos</a>
+            <a href="../arquivados/index.html">Arquivados</a>
+        </nav>
+        <button id="sair" type="button">Sair da conta</button>
+    </aside>
+    <div class="conteudo">
+        <main class="estatisticas">
+            <header class="estatisticas-topo"><p class="rotulo">SEU UNIVERSO LITERÁRIO</p><h1>Estatísticas.</h1><p>Conheça seus hábitos de leitura.</p></header>
+            <section aria-labelledby="titulo-periodo">
+                <h2 id="titulo-periodo">Resumo do período</h2>
+                <div class="periodo-controles"><div class="periodo-campo"><label for="periodo">Período</label>
+                <select id="periodo">
+                    <option value="hoje">Hoje</option>
+                    <option value="semana">Esta semana</option>
+                    <option value="mes">Este mês</option>
+                    <option value="ano">Este ano</option>
+                    <option value="todos" selected>Todo o período</option>
+                </select></div>
+                <button id="atualizar" class="btn btn-primario" type="button">Atualizar</button></div>
+                <p id="intervalo"></p>
+                <p id="mensagem" role="status" aria-live="polite"></p>
+                <div id="indicadores" class="indicadores" aria-busy="true">
+                    <article><h3>Livros concluídos</h3><strong id="livros_concluidos">—</strong><p>Edições distintas concluídas.</p></article>
+                    <article><h3>Leituras concluídas</h3><strong id="leituras_concluidas">—</strong><p>Inclui todas as releituras concluídas.</p></article>
+                    <article><h3>Releituras concluídas</h3><strong id="releituras_concluidas">—</strong><p>Segundos ciclos em diante.</p></article>
+                    <article><h3>Páginas lidas</h3><strong id="paginas_lidas">—</strong><p>Somente páginas registradas.</p></article>
+                    <article><h3>Tempo de leitura</h3><strong id="segundos_leitura">—</strong><p>Tempo ativo de sessões finalizadas.</p></article>
+                    <article><h3>Sessões</h3><strong id="sessoes">—</strong><p>Sessões com tempo ativo no período.</p></article>
+                    <article><h3>Dias de leitura</h3><strong id="dias_leitura">—</strong><p>Dias com páginas ou tempo registrado.</p></article>
+                </div>
+            </section>
+            <section aria-labelledby="titulo-sequencias">
+                <h2 id="titulo-sequencias">Constância na leitura</h2>
+                <p>Considera todo o histórico, independentemente do filtro.</p>
+                <div id="sequencias" class="indicadores" aria-busy="true">
+                    <article><h3>Sequência atual</h3><strong id="sequencia_atual">—</strong><p>Dias consecutivos até hoje ou ontem.</p></article>
+                    <article><h3>Maior sequência</h3><strong id="sequencia_maxima">—</strong><p>Seu recorde de dias consecutivos.</p></article>
+                </div>
+            </section>
+            <p class="observacao">Leituras sem data de conclusão entram apenas em Todo o período. Se somente o ano for conhecido, entram também no filtro Este ano quando corresponder ao ano atual. Livros arquivados continuam no histórico.</p>
+            <section id="frequencia-leitura" class="frequencia" aria-label="Calendário de leitura"></section>
+    <section id="graficos-leitura" class="frequencia" aria-label="Gráficos de leitura"></section>
+            <section id="preferencias-literarias" class="frequencia preferencias" aria-label="Preferências literárias"></section>
+        </main>
+        <footer>LIVROZ · [Nome completo] · [Turma] · 2026</footer>
+    </div>
+</body>
+</html>

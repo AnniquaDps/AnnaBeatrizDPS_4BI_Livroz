@@ -1,0 +1,51 @@
+/* LIVROZ — OCEANO BIOLUMINESCENTE */
+:root {
+    color-scheme: dark;
+    /* Paleta principal */
+    --phlox: #caa9f3;
+    --verbena: #b37ad4;
+    --periwinkle: #7997e6;
+    --atlantis: #206abc;
+    --phthalo: #0e155e;
+    /* Fundos e superfícies */
+    --fundo: #080c20;
+    --sidebar: #10162f;
+    --superficie: #151f3d;
+    --superficie-ativa: #253455;
+    --borda: #253455;
+    --texto: #eef0fc;
+    --texto-secundario: #a6b3d3;
+    /* Cores funcionais */
+    --primaria: var(--atlantis);
+    --secundaria: var(--periwinkle);
+    --destaque: var(--phlox);
+    --favorito: var(--verbena);
+    --sucesso: #8acab5;
+    --alerta: #e8b0ce;
+    --erro: #e99a9a;
+    --gradiente-oceano: linear-gradient(120deg, var(--atlantis), var(--periwinkle), var(--phlox));
+    --gradiente-fundo: radial-gradient(ellipse at top right, #0e155e 0%, #080c20 65%);
+    /* Tipografia e estrutura */
+    --fonte-titulo: Georgia, serif;
+    --fonte-corpo: Arial, sans-serif;
+    --sidebar-largura: 240px;
+    --sidebar-recolhida: 76px;
+    --conteudo-maximo: 1440px;
+    --espaco-xs: 4px;
+    --espaco-sm: 8px;
+    --espaco-md: 16px;
+    --espaco-lg: 24px;
+    --espaco-xl: 32px;
+    --espaco-xxl: 48px;
+    --raio-pequeno: 6px;
+    --raio-medio: 12px;
+    --raio-grande: 20px;
+    --raio-circular: 50%;
+    --sombra-suave: 0 4px 16px rgba(0, 0, 0, 0.15);
+    --sombra-card: 0 8px 24px rgba(0, 0, 0, 0.25);
+    --brilho-azul: 0 0 20px rgba(121, 151, 230, 0.15);
+    --brilho-lilas: 0 0 20px rgba(202, 169, 243, 0.15);
+    --transicao-rapida: 150ms ease;
+    --transicao: 250ms ease;
+    --transicao-lenta: 400ms ease;
+}

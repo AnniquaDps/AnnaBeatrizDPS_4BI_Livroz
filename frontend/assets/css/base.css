@@ -1,0 +1,218 @@
+
+/* =========================================
+   LIVROZ — ESTRUTURA GLOBAL
+========================================= */
+
+/* RESET */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    background-color: var(--fundo);
+    background-image: var(--gradiente-fundo);
+    background-attachment: fixed;
+
+    color: var(--texto);
+    font-family: var(--fonte-corpo);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* ESTRUTURA DAS PÁGINAS INTERNAS */
+
+body:has(> .sidebar) {
+    display: flex;
+}
+
+.conteudo {
+    flex: 1;
+    min-width: 0;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    width: 100%;
+    max-width: var(--conteudo-maximo);
+    margin: 0 auto;
+    padding: clamp(20px, 4vw, 48px);
+    flex: 1;
+}
+
+/* TIPOGRAFIA */
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--fonte-titulo);
+    font-weight: normal;
+    color: var(--texto);
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: clamp(32px, 4vw, 48px);
+    margin: 0 0 var(--espaco-md);
+}
+
+h2 {
+    font-size: clamp(24px, 3vw, 30px);
+    margin: 0 0 var(--espaco-sm);
+}
+
+h3 {
+    font-size: 21px;
+    margin: 0 0 var(--espaco-sm);
+}
+
+p {
+    margin: 0 0 var(--espaco-md);
+}
+
+small {
+    font-size: 12px;
+}
+
+/* LINKS */
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: color var(--transicao);
+}
+
+/* ELEMENTOS INTERATIVOS */
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+:focus-visible {
+    outline: 2px solid var(--phlox);
+    outline-offset: 4px;
+}
+
+/* IMAGENS */
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+svg {
+    vertical-align: middle;
+}
+
+/* CABEÇALHO SUPERIOR */
+
+.topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: var(--espaco-md);
+    margin-bottom: var(--espaco-xl);
+
+    color: var(--texto-secundario);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* TEXTOS AUXILIARES */
+
+.rotulo {
+    color: var(--phlox);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.descricao {
+    color: var(--texto-secundario);
+    font-size: 14px;
+}
+
+/* SEÇÕES */
+
+main > section + section {
+    margin-top: var(--espaco-xxl);
+}
+
+/* RODAPÉ */
+
+footer {
+    padding: 20px clamp(20px, 4vw, 48px);
+
+    border-top: 1px solid var(--borda);
+    color: var(--texto-secundario);
+
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+/* MENSAGENS DO SISTEMA */
+
+#mensagem {
+    color: var(--texto-secundario);
+    font-size: 14px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* SELEÇÃO DE TEXTO */
+
+::selection {
+    background: var(--phlox);
+    color: var(--fundo);
+}
+
+/* BARRA DE ROLAGEM */
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--superficie-ativa) var(--fundo);
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+

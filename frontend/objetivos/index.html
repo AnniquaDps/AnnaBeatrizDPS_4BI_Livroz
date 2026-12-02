@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Objetivos | livroz.</title>
+    <link rel="stylesheet" href="../assets/css/tema.css">
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/sidebar.css">
+    <link rel="stylesheet" href="../assets/css/componentes.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../assets/css/responsivo.css">
+    <script src="../assets/js/sidebar.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <aside class="sidebar">
+        <header><a class="logo" href="../lar/index.html">livroz<span>.</span></a><p>Sua biblioteca pessoal</p></header>
+        <nav aria-label="Menu principal">
+            <a href="../lar/index.html">Lar</a><a href="../estante/index.html">Estante</a><a href="../ceu/index.html">Céu</a><a href="../estatisticas/index.html">Estatísticas</a><a href="index.html" aria-current="page">Objetivos</a><a href="../emprestimos/index.html">Empréstimos</a><a href="../arquivados/index.html">Arquivados</a>
+        </nav>
+        <button id="sair" type="button">Sair da conta</button>
+    </aside>
+    <div class="conteudo">
+        <main class="objetivos-pagina">
+            <header class="objetivos-topo"><p class="rotulo">SEU UNIVERSO LITERÁRIO</p><h1>Objetivos.</h1><p>Cada página aproxima você de uma conquista.</p></header>
+            <div class="acoes"><button id="novo" type="button">Novo objetivo</button><button id="atualizar" type="button">Atualizar</button></div>
+            <p id="mensagem" role="status" aria-live="polite"></p>
+            <nav class="abas" aria-label="Filtrar objetivos">
+                <button type="button" data-aba="ativos" aria-pressed="true">Em andamento</button>
+                <button type="button" data-aba="historico" aria-pressed="false">Histórico</button>
+                <button type="button" data-aba="arquivados" aria-pressed="false">Arquivados</button>
+            </nav>
+            <section id="lista" aria-label="Objetivos" aria-live="polite"></section>
+        </main>
+        <footer>LIVROZ · [Nome completo] · [Turma] · 2026</footer>
+    </div>
+    <dialog id="modal">
+        <form id="formulario">
+            <header class="acoes"><h2 id="titulo-modal">Novo objetivo</h2><button type="button" id="fechar" aria-label="Fechar">×</button></header>
+            <label>Nome <input name="nome" required maxlength="120"></label>
+            <div id="estrutura">
+                <label>Tipo <select name="tipo"><option value="livros">Livros</option><option value="paginas">Páginas</option></select></label>
+                <label>Quantidade <input name="meta" type="number" min="1" max="1000000000" step="1" required></label>
+                <label id="metodo">Contagem de páginas <select name="metodo_paginas"><option value="registros">Páginas registradas</option><option value="livros_concluidos">Total de páginas dos livros concluídos</option></select></label>
+                <label>Leituras consideradas <select name="incluir_leituras"><option value="ambas">Primeiras e releituras</option><option value="primeiras">Somente primeiras</option><option value="releituras">Somente releituras</option></select></label>
+                <label>Período <select name="periodo"><option value="semanal">Semanal</option><option value="mensal" selected>Mensal</option><option value="anual">Anual</option><option value="personalizado">Personalizado</option><option value="sem_prazo">Sem prazo</option></select></label>
+                <label id="inicio-campo">Início <input name="data_inicio" type="date"></label>
+                <label id="fim-campo">Fim <input name="data_fim" type="date"></label>
+                <p id="periodo-ajuda"></p>
+                <label class="check"><input name="retroativo" type="checkbox"> Incluir atividades anteriores à criação (dentro do período)</label>
+                <fieldset><legend>Autores (opcional)</legend><div id="autores" class="filtros"></div></fieldset>
+                <fieldset><legend>Categorias (opcional)</legend><div id="categorias" class="filtros"></div></fieldset>
+                <p>Qualquer autor selecionado e qualquer categoria selecionada. Sem seleção, não há restrição.</p>
+            </div>
+            <label id="recorrencia" class="check"><input name="recorrente" type="checkbox"> Renovar automaticamente a cada período</label>
+            <p id="erro-modal" role="alert"></p>
+            <div class="acoes"><button type="button" id="cancelar">Cancelar</button><button type="submit" id="salvar">Salvar</button></div>
+        </form>
+    </dialog>
+</body>
+</html>

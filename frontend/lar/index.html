@@ -1,26 +1,33 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lar | livroz.</title>
+    <link rel="stylesheet" href="../assets/css/tema.css">
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/sidebar.css">
+    <link rel="stylesheet" href="../assets/css/componentes.css">
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
+    <link rel="stylesheet" href="../comum/frequencia.css">
+    <script src="../comum/frequencia.js" defer></script>
+    <link rel="stylesheet" href="../comum/preferencias.css">
+    <script src="../comum/preferencias.js" defer></script>
+    <script src="resumo-objetivos.js" defer></script>
+    <link rel="stylesheet" href="../assets/css/responsivo.css">
+    <script src="../assets/js/sidebar.js" defer></script>
 </head>
-
 <body>
     <aside class="sidebar">
-        <header><a class="logo" href="index.html">livroz<span>.</span></a>
-            <p>Sua biblioteca pessoal</p>
-        </header>
+        <header><a class="logo" href="index.html">livroz<span>.</span></a><p>Sua biblioteca pessoal</p></header>
         <nav aria-label="Menu principal">
             <a href="index.html" aria-current="page">Lar</a>
             <a href="../estante/index.html">Estante</a>
             <a href="../ceu/index.html">Céu</a>
-            <span class="indisponivel">Estatísticas <small>Em breve</small></span>
-            <span class="indisponivel">Objetivos <small>Em breve</small></span>
-            <span class="indisponivel">Empréstimos <small>Em breve</small></span>
+            <a href="../estatisticas/index.html">Estatísticas</a>
+            <a href="../objetivos/index.html">Objetivos</a>
+            <a href="../emprestimos/index.html">Empréstimos</a>
             <a href="../arquivados/index.html">Arquivados</a>
         </nav>
         <button id="sair" type="button">Sair da conta</button>
@@ -29,69 +36,29 @@
         <main>
             <header class="topo"><span>MINHA BIBLIOTECA / LAR</span><time id="data"></time></header>
             <section class="boas-vindas" aria-labelledby="saudacao">
-                <div>
-                    <p class="rotulo">SEU UNIVERSO LITERÁRIO</p>
-                    <h1 id="saudacao">Bem-vindo ao seu Lar.</h1>
-                    <p>Organize suas histórias, descubra novas leituras e cuide do seu acervo. Tudo em um só lugar.</p>
-                    <a class="botao" href="../cadastro-livro/index.html">+ Cadastrar livro</a>
-                </div>
-                <svg class="agua-viva" viewBox="0 0 240 220" fill="none" aria-hidden="true">
-                    <g stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-                        <path
-                            d="M40 100 C40 10 200 10 200 100 Q180 120 160 100 Q140 120 120 100 Q100 120 80 100 Q60 120 40 100Z"
-                            fill="currentColor" fill-opacity=".08" />
-                        <path
-                            d="M65 106 C35 140 100 150 62 205 M95 108 C135 140 67 169 103 213 M125 108 C92 144 160 166 125 207 M155 108 C190 140 130 170 168 200 M182 106 C160 135 220 153 190 181" />
-                        <path d="M65 85 Q120 45 175 85 M85 60 Q120 40 155 60" opacity=".5" />
-                        <circle cx="28" cy="45" r="3" />
-                        <circle cx="213" cy="135" r="4" />
-                        <circle cx="195" cy="22" r="2" />
-                    </g>
-                </svg>
+                <div><p class="rotulo">SEU UNIVERSO LITERÁRIO</p><h1 id="saudacao">Bem-vindo ao seu Lar.</h1><p>Organize suas histórias, descubra novas leituras e cuide do seu acervo. Tudo em um só lugar.</p><a class="botao btn btn-destaque" href="../cadastro-livro/index.html">+ Cadastrar livro</a></div>
+                <svg class="agua-viva" viewBox="0 0 240 220" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M40 100 C40 10 200 10 200 100 Q180 120 160 100 Q140 120 120 100 Q100 120 80 100 Q60 120 40 100Z" fill="currentColor" fill-opacity=".08"/><path d="M65 106 C35 140 100 150 62 205 M95 108 C135 140 67 169 103 213 M125 108 C92 144 160 166 125 207 M155 108 C190 140 130 170 168 200 M182 106 C160 135 220 153 190 181"/><path d="M65 85 Q120 45 175 85 M85 60 Q120 40 155 60" opacity=".5"/><circle cx="28" cy="45" r="3"/><circle cx="213" cy="135" r="4"/><circle cx="195" cy="22" r="2"/></g></svg>
             </section>
+            <section id="frequencia-leitura" class="frequencia" aria-label="Calendário de leitura"></section>
+            <section id="resumo-literario" class="frequencia preferencias" aria-label="Resumo de leitura"></section>
+            <section id="resumo-objetivos" class="frequencia preferencias" aria-label="Resumo de objetivos"></section>
             <section aria-labelledby="titulo-acervo">
                 <h2 id="titulo-acervo">Seu acervo</h2>
                 <p class="descricao">Escolha por onde deseja começar.</p>
                 <div class="cartoes">
-                    <a class="cartao" href="../estante/index.html"><span class="icone" aria-hidden="true">▥</span>
-                        <h3>Estante</h3>
-                        <p>Consulte e organize os livros que você já possui.</p><span class="acao">Abrir Estante
-                            →</span>
-                    </a>
-                    <a class="cartao" href="../ceu/index.html"><span class="icone" aria-hidden="true">✧</span>
-                        <h3>Céu</h3>
-                        <p>Guarde os livros que deseja ler ou comprar.</p><span class="acao">Abrir Céu →</span>
-                    </a>
-                    <a class="cartao" href="../cadastro-livro/index.html"><span class="icone"
-                            aria-hidden="true">＋</span>
-                        <h3>Cadastrar livro</h3>
-                        <p>Adicione uma nova edição à sua biblioteca.</p><span class="acao">Novo cadastro →</span>
-                    </a>
-                    <a class="cartao" href="../arquivados/index.html"><span class="icone" aria-hidden="true">▤</span>
-                        <h3>Arquivados</h3>
-                        <p>Consulte e restaure livros arquivados.</p><span class="acao">Ver Arquivados →</span>
-                    </a>
+                    <a class="cartao card card-interativo" href="../estante/index.html"><span class="icone" aria-hidden="true">▥</span><h3>Estante</h3><p>Consulte e organize os livros que você já possui.</p><span class="acao">Abrir Estante →</span></a>
+                    <a class="cartao card card-interativo" href="../ceu/index.html"><span class="icone" aria-hidden="true">✧</span><h3>Céu</h3><p>Guarde os livros que deseja ler ou comprar.</p><span class="acao">Abrir Céu →</span></a>
+                    <a class="cartao card card-interativo" href="../cadastro-livro/index.html"><span class="icone" aria-hidden="true">＋</span><h3>Cadastrar livro</h3><p>Adicione uma nova edição à sua biblioteca.</p><span class="acao">Novo cadastro →</span></a>
+                    <a class="cartao card card-interativo" href="../arquivados/index.html"><span class="icone" aria-hidden="true">▤</span><h3>Arquivados</h3><p>Consulte e restaure livros arquivados.</p><span class="acao">Ver Arquivados →</span></a>
                 </div>
             </section>
             <section aria-labelledby="titulo-futuro">
                 <h2 id="titulo-futuro">Mais possibilidades</h2>
                 <div class="cartoes futuras">
-                    <article class="cartao"><small>EM BREVE</small>
-                        <h3>Leituras e cronômetro</h3>
-                        <p>Acompanhe seu progresso de leitura.</p>
-                    </article>
-                    <article class="cartao"><small>EM BREVE</small>
-                        <h3>Estatísticas</h3>
-                        <p>Conheça seus hábitos literários.</p>
-                    </article>
-                    <article class="cartao"><small>EM BREVE</small>
-                        <h3>Objetivos</h3>
-                        <p>Planeje suas próximas conquistas.</p>
-                    </article>
-                    <article class="cartao"><small>EM BREVE</small>
-                        <h3>Empréstimos</h3>
-                        <p>Gerencie livros emprestados.</p>
-                    </article>
+                    <article class="cartao card card-interativo"><small>EM BREVE</small><h3>Leituras e cronômetro</h3><p>Acompanhe seu progresso de leitura.</p></article>
+                    <a class="cartao card card-interativo" href="../estatisticas/index.html"><h3>Estatísticas</h3><p>Conheça seus hábitos literários.</p><span class="acao">Ver estatísticas →</span></a>
+                    <a class="cartao card card-interativo" href="../objetivos/index.html"><h3>Objetivos</h3><p>Planeje suas próximas conquistas.</p></a>
+                    <article class="cartao card card-interativo" id="resumo-emprestimos"><h3>Empréstimos</h3><p><a href="../emprestimos/index.html?aba=em_aberto"><strong id="emprestimos-abertos">—</strong> em aberto</a></p><p><a href="../emprestimos/index.html?aba=em_aberto&amp;filtro=atrasados"><strong id="emprestimos-atrasados">—</strong> atrasados</a></p><p role="status"></p></article>
                 </div>
             </section>
             <p id="mensagem" role="status"></p>
@@ -99,6 +66,6 @@
         <!-- Substitua os campos abaixo pelos seus dados acadêmicos. -->
         <footer>LIVROZ · [Nome completo] · [Turma] · 2026</footer>
     </div>
+    <script src="resumo-emprestimos.js" defer></script>
 </body>
-
 </html>

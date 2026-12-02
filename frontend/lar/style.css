@@ -1,343 +1,51 @@
-/* Identidade visual */
-:root {
-    --azul: #102b40;
-    --azul-escuro: #0a2032;
-    --dourado: #dfbd79;
-    --creme: #f6f2e9;
-    --texto: #203b4c;
-    --suave: #526572;
-    --borda: #deddd5;
-}
-
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    background: var(--creme);
-    color: var(--texto);
-    font-family: Arial, sans-serif;
-    display: flex;
-    min-height: 100vh;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-button {
-    font: inherit;
-    cursor: pointer;
-}
-
-a:focus-visible,
-button:focus-visible {
-    outline: 3px solid #b17e28;
-    outline-offset: 4px;
-}
-
-/* Menu lateral */
-.sidebar {
-    width: 240px;
-    flex-shrink: 0;
-    background: var(--azul-escuro);
-    color: var(--creme);
-    padding: 32px 22px;
-    display: flex;
-    flex-direction: column;
-    gap: 36px;
-}
-
-.logo {
-    font-family: Georgia, serif;
-    font-size: 46px;
-    font-weight: bold;
-}
-
-.logo span {
-    color: var(--dourado);
-}
-
-.sidebar header p {
-    font-size: 13px;
-    color: #b7c7d0;
-    margin-top: 6px;
-}
-
-nav {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-}
-
-nav a,
-nav .indisponivel {
-    padding: 13px 12px;
-    border-radius: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-}
-
-nav a:hover,
-nav a[aria-current="page"] {
-    background: #254359;
-    color: var(--dourado);
-}
-
-.indisponivel {
-    color: #a0b2bf;
-    font-size: 14px;
-}
-
-.indisponivel small {
-    font-size: 10px;
-}
-
-#sair {
-    margin-top: auto;
-    padding: 12px;
-    background: transparent;
-    border: 1px solid #597181;
-    color: var(--creme);
-    border-radius: 6px;
-}
-
-#sair:hover {
-    background: #254359;
-}
-
-/* Área principal */
-.conteudo {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-}
-
-main {
-    width: 100%;
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 32px 40px;
-    flex: 1;
-}
-
-.topo {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-    font-size: 12px;
-    letter-spacing: 1px;
-    color: var(--suave);
-    margin-bottom: 24px;
-}
-
+/* LIVROZ — Lar | Oceano bioluminescente */
 .boas-vindas {
-    background: var(--azul);
-    color: var(--creme);
-    padding: 36px;
-    border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
+    gap: var(--espaco-lg);
+    padding: clamp(24px, 4vw, 40px);
+    background: radial-gradient(ellipse at right, var(--phthalo), var(--superficie) 80%);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-grande);
     overflow: hidden;
 }
-
-.rotulo {
-    color: var(--dourado);
-    font-size: 11px;
-    letter-spacing: 2px;
+.boas-vindas > div { min-width: 0; }
+.boas-vindas h1 { overflow-wrap: anywhere; }
+.boas-vindas p:not(.rotulo) { max-width: 540px; color: var(--texto-secundario); }
+.agua-viva { width: clamp(110px, 19vw, 210px); flex-shrink: 0; color: var(--phlox); filter: drop-shadow(0 0 16px rgba(121,151,230,.35)); }
+.botao { margin-top: 8px; }
+.cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: var(--espaco-md); margin-top: var(--espaco-md); }
+.cartao { display: flex; flex-direction: column; min-height: 190px; }
+.icone { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--raio-medio); background: var(--superficie-ativa); color: var(--periwinkle); font-size: 26px; }
+.cartao h3 { margin: 16px 0 8px; }
+.cartao p { color: var(--texto-secundario); font-size: 14px; }
+.acao { margin-top: auto; color: var(--phlox); font-size: 13px; font-weight: 600; }
+.futuras .cartao { min-height: 150px; }
+.futuras .cartao:not(#resumo-emprestimos) { background: rgba(21,31,61,.45); }
+.futuras small { color: var(--periwinkle); font-size: 10px; letter-spacing: 1px; }
+#resumo-emprestimos h3 { margin-top: 0; }
+#resumo-emprestimos p { margin-bottom: 8px; }
+#resumo-emprestimos strong { color: var(--periwinkle); font-size: 24px; }
+#resumo-emprestimos #emprestimos-atrasados { color: var(--phlox); }
+#resumo-emprestimos a:hover { text-decoration: underline; }
+#resumo-emprestimos [role=status]:empty, #mensagem:empty { display: none; }
+#mensagem:not(:empty) { margin-top: 24px; color: var(--erro); }
+@media (max-width: 768px) {
+    .boas-vindas { gap: 12px; }
+    .agua-viva { width: 100px; }
+}
+@media (max-width: 480px) {
+    .boas-vindas { flex-direction: column; align-items: flex-start; }
+    .agua-viva { align-self: center; width: 105px; }
+    .botao { width: 100%; }
 }
 
-h1,
-h2,
-h3 {
-    font-family: Georgia, serif;
-    font-weight: normal;
-}
-
-h1 {
-    font-size: clamp(30px, 4vw, 48px);
-    margin: 12px 0;
-}
-
-.boas-vindas p:not(.rotulo) {
-    max-width: 480px;
-    line-height: 1.6;
-    color: #d1dce2;
-}
-
-.agua-viva {
-    width: 210px;
-    flex-shrink: 0;
-    color: var(--dourado);
-}
-
-.botao {
-    display: inline-block;
-    margin-top: 12px;
-    padding: 13px 20px;
-    background: var(--dourado);
-    color: var(--azul-escuro);
-    border-radius: 6px;
-    font-weight: bold;
-}
-
-.botao:hover {
-    background: #f0d39a;
-}
-
-main section+section {
-    margin-top: 32px;
-}
-
-h2 {
-    font-size: 27px;
-    margin-bottom: 6px;
-}
-
-.descricao {
-    margin: 0 0 18px;
-    color: var(--suave);
-}
-
-.cartoes {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
-}
-
-.cartao {
-    display: flex;
-    flex-direction: column;
-    background: #fffdf8;
-    border: 1px solid var(--borda);
-    border-radius: 9px;
-    padding: 20px;
-    min-height: 190px;
-}
-
-a.cartao:hover {
-    border-color: #ae8544;
-    background: #fffaf0;
-}
-
-.icone {
-    display: grid;
-    place-items: center;
-    width: 38px;
-    height: 38px;
-    background: #eee5d1;
-    color: var(--azul);
-    border-radius: 8px;
-    font-size: 26px;
-}
-
-.cartao h3 {
-    font-size: 22px;
-    margin: 15px 0 7px;
-}
-
-.cartao p {
-    font-size: 14px;
-    line-height: 1.5;
-    color: var(--suave);
-    margin: 0 0 20px;
-}
-
-.acao {
-    color: #795619;
-    font-size: 13px;
-    font-weight: bold;
-    margin-top: auto;
-}
-
-.futuras {
-    margin-top: 16px;
-}
-
-.futuras .cartao {
-    min-height: 130px;
-    background: transparent;
-}
-
-.futuras small {
-    color: var(--suave);
-    font-size: 10px;
-    letter-spacing: 1px;
-}
-
-.futuras h3 {
-    font-size: 19px;
-}
-
-#mensagem {
-    color: #9a372c;
-}
-
-footer {
-    padding: 18px 40px;
-    border-top: 1px solid var(--borda);
-    color: var(--suave);
-    font-size: 12px;
-}
-
-/* Adaptação para telas menores */
-@media (max-width: 1100px) {
-    .cartoes {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 720px) {
-    body {
-        flex-direction: column;
-    }
-
-    .sidebar {
-        width: 100%;
-        padding: 20px;
-        gap: 15px;
-    }
-
-    nav {
-        flex-direction: row;
-        flex-wrap: wrap;
-    }
-
-    nav .indisponivel {
-        display: none;
-    }
-
-    #sair {
-        align-self: flex-start;
-    }
-
-    main {
-        padding: 22px;
-    }
-
-    .boas-vindas {
-        padding: 24px;
-    }
-
-    .agua-viva {
-        display: none;
-    }
-
-    footer {
-        padding: 18px 22px;
-    }
-}
-
-@media (max-width: 420px) {
-    .cartoes {
-        grid-template-columns: 1fr;
-    }
-}
+/* Resumo de objetivos — integrado ao tema do Lar */
+#resumo-objetivos article { background:var(--sidebar); border:1px solid var(--borda); border-radius:var(--raio-medio); padding:16px; margin:12px 0; }
+#resumo-objetivos article h3 { margin:0 0 8px; }
+#resumo-objetivos article p { color:var(--texto-secundario); margin:6px 0; }
+#resumo-objetivos progress { display:block; width:100%; height:12px; border:0; border-radius:8px; overflow:hidden; background:var(--superficie-ativa); accent-color:var(--phlox); }
+#resumo-objetivos progress::-webkit-progress-bar { background:var(--superficie-ativa); border-radius:8px; }
+#resumo-objetivos progress::-webkit-progress-value { background:var(--gradiente-oceano); border-radius:8px; }
+#resumo-objetivos progress::-moz-progress-bar { background:var(--gradiente-oceano); border-radius:8px; }

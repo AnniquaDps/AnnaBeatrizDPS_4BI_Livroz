@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cronômetro | livroz.</title><link rel="stylesheet" href="../assets/css/tema.css"><link rel="stylesheet" href="../assets/css/base.css"><link rel="stylesheet" href="../assets/css/sidebar.css"><link rel="stylesheet" href="../assets/css/componentes.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="../assets/css/responsivo.css"><script src="../assets/js/sidebar.js" defer></script><script src="script.js" defer></script></head><body><aside class="sidebar">
+        <header><a class="logo" href="../lar/index.html">livroz<span>.</span></a><p>Sua biblioteca pessoal</p></header>
+        <nav aria-label="Menu principal">
+            <a href="../lar/index.html">Lar</a>
+            <a href="../estante/index.html">Estante</a>
+            <a href="../ceu/index.html">Céu</a>
+            <a href="../estatisticas/index.html">Estatísticas</a>
+            <a href="../objetivos/index.html">Objetivos</a>
+            <a href="../emprestimos/index.html">Empréstimos</a>
+            <a href="../arquivados/index.html">Arquivados</a>
+        </nav>
+        <button id="sair" type="button">Sair da conta</button>
+    </aside><div class="conteudo"><main><header class="topo"><span>MINHA BIBLIOTECA / CRONÔMETRO</span><a id="voltar" href="../estante/index.html">← Voltar ao livro</a></header><h1>Cronômetro de leitura</h1><p id="mensagem" role="status" aria-live="polite"></p><section id="controle" hidden><h2 id="titulo"></h2><p id="estado"></p><div class="mostrador"><span class="rotulo">TEMPO DE LEITURA</span><p id="relogio" aria-label="Tempo ativo">00:00:00</p></div><p id="aviso" hidden>Sessão longa: confira se ainda está lendo. O tempo continua.</p><form id="inicio" hidden><label>Página inicial (páginas já alcançadas)<input id="pagina-inicial" type="number" min="0" step="1" required></label><button>Iniciar sessão</button></form><div id="acoes"></div><form id="fim" hidden><label>Página alcançada<input id="pagina-final" type="number" min="0" step="1" required></label><label>Anotação<textarea id="nota" rows="4"></textarea></label><button type="button" id="salvar">Salvar rascunho</button><button type="submit">Confirmar sessão</button><p>O tempo está congelado. Salve o rascunho antes de sair para recuperar as alterações.</p></form></section><section><h2>Histórico de sessões</h2><div id="historico"></div><p id="ritmo"></p></section></main><footer>LIVROZ · Nome completo · Turma · 2026</footer></div></body></html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro | LIVROZ</title>
+    <link rel="stylesheet" href="../assets/css/tema.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="marca-cadastro"><a class="logo" href="../login/index.html">livroz<span>.</span></a><p>Sua biblioteca pessoal</p></header>
+    
+    <main>
+        <section class="painel" aria-labelledby="titulo">
+            <p class="rotulo">SUA BIBLIOTECA PARTICULAR</p>
+            <p class="etapa" id="etapa">Etapa 1 de 2</p>
+            <h1 id="titulo">Crie sua conta.</h1>
+            <p class="descricao" id="descricao">Comece a organizar seu universo literário.</p>
+            <form id="form-cadastro">
+                <label for="nome">Nome *</label>
+                <input id="nome" name="nome" autocomplete="name" maxlength="120" required placeholder="Seu nome">
+                <label for="email">Gmail *</label>
+                <input type="email" id="email" name="email" autocomplete="email" required placeholder="seu@gmail.com">
+                <label for="senha">Senha *</label>
+                <div class="campo-senha">
+                    <input type="password" id="senha" name="senha" autocomplete="new-password" minlength="8" required aria-describedby="ajuda-senha">
+                    <button type="button" class="mostrar-senha" data-campo="senha" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M3 3l18 18" hidden/></svg></button>
+                </div>
+                <p class="ajuda" id="ajuda-senha">Use pelo menos 8 caracteres (até 72 bytes).</p>
+                <label for="confirmacao">Senha novamente *</label>
+                <div class="campo-senha">
+                    <input type="password" id="confirmacao" name="confirmacao" autocomplete="new-password" required>
+                    <button type="button" class="mostrar-senha" data-campo="confirmacao" aria-label="Mostrar confirmação de senha" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M3 3l18 18" hidden/></svg></button>
+                </div>
+                <p class="mensagem" id="mensagem-cadastro" role="status"></p>
+                <button class="entrar" type="submit">Enviar código</button>
+            </form>
+            <form id="form-verificacao" hidden>
+                <div class="verificacao-destino">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg>
+                    <p>Enviamos um código para <strong id="email-enviado"></strong>.</p>
+                    <p class="ajuda">Confira também a pasta de spam.</p>
+                </div>
+                <label for="codigo">Código de verificação *</label>
+                <input id="codigo" name="codigo" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required placeholder="000000">
+                <p class="validade-codigo">Validade do código: <span id="tempo">--:--</span></p>
+                <p class="mensagem" id="mensagem-verificacao" role="status"></p>
+                <button class="entrar" type="submit">Verificar e criar conta</button>
+                <div class="acoes">
+                    <button type="button" class="secundario" id="voltar">Alterar dados</button>
+                    <button type="button" class="secundario" id="reenviar">Reenviar código</button>
+                </div>
+            </form>
+            <nav aria-label="Login"><a href="../login/index.html">Já possui cadastro? Entrar</a></nav>
+        </section>
+    </main>
+    <footer>LIVROZ · Anna Beatriz DPS · M32 · 2026</footer>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ficha do livro | livroz.</title><link rel="stylesheet" href="../assets/css/tema.css"><link rel="stylesheet" href="../assets/css/base.css"><link rel="stylesheet" href="../assets/css/sidebar.css"><link rel="stylesheet" href="../assets/css/componentes.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="../assets/css/responsivo.css"><script src="../assets/js/sidebar.js" defer></script><script src="script.js" defer></script></head><body>
+<aside class="sidebar">
+        <header><a class="logo" href="../lar/index.html">livroz<span>.</span></a><p>Sua biblioteca pessoal</p></header>
+        <nav aria-label="Menu principal">
+            <a href="../lar/index.html">Lar</a>
+            <a href="../estante/index.html">Estante</a>
+            <a href="../ceu/index.html">Céu</a>
+            <a href="../estatisticas/index.html">Estatísticas</a>
+           <a href="../objetivos/index.html">Objetivos</a>
+            <a href="../emprestimos/index.html">Empréstimos</a>
+            <a href="../arquivados/index.html">Arquivados</a>
+        </nav>
+        <button id="sair" type="button">Sair da conta</button>
+    </aside>
+<div class="conteudo"><main><header class="topo">MINHA BIBLIOTECA / FICHA DO LIVRO</header>
+<a id="voltar" href="../lar/index.html">← Voltar ao acervo</a>
+<p id="mensagem" role="status" aria-live="polite">Carregando livro...</p><button id="tentar" class="secundario" hidden> Tentar novamente </button>
+<div id="ficha" hidden>
+<section class="cabecalho ficha-cabecalho"><div class="capa"><span>Sem capa</span><img id="capa" alt="Capa do livro" hidden></div><div class="resumo"><p class="rotulo" id="situacao"></p><h1 id="titulo"></h1><p id="autores"></p><p id="formato"></p><p id="desejos"></p><div id="acoes" class="acoes"></div></div></section>
+<section class="painel"><h2>Informações bibliográficas</h2><dl id="dados" class="campos"></dl></section>
+<section class="painel"><h2>Histórico de leitura</h2><div id="leituras"></div><p class="descricao">Acesse o cronômetro e o histórico de cada ciclo pelos botões acima.</p></section>
+<section class="painel"><h2>Sobre a obra e a edição</h2><h3>Obra</h3><p id="descricao-obra" class="texto-longo"></p><h3>Edição</h3><p id="descricao" class="texto-longo"></p></section>
+<section class="painel" id="secao-exemplares"><h2>Exemplares físicos</h2><div id="exemplares"></div><button class="secundario" id="adicionar" hidden>+ Adicionar exemplar</button></section>
+
+</div></main><footer>LIVROZ · Nome completo · Turma · 2026</footer></div>
+<dialog id="modal"><form id="form-modal"><header class="modal-topo"><h2 id="modal-titulo"></h2><button type="button" id="fechar" class="secundario" aria-label="Fechar">×</button></header><div id="modal-campos"></div><p id="modal-erro" role="status"></p><div class="acoes"><button type="button" id="cancelar" class="secundario">Cancelar</button><button id="confirmar" class="botao" type="submit">Confirmar</button></div></form></dialog>
+</body></html>

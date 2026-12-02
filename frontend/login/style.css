@@ -1,29 +1,59 @@
-:root { --azul: #102b40; --azul-escuro: #0a2032; --dourado: #dfbd79; --creme: #f6f2e9; --texto: #203b4c; --suave: #526572; --borda: #deddd5; }
 * { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--azul-escuro); color: var(--creme); font-family: Arial, sans-serif; }
-header { padding: 24px 36px; }
-.logo { font: bold 46px Georgia, serif; color: var(--creme); text-decoration: none; }
-.logo span { color: var(--dourado); }
-header p { margin: 5px 0; color: #b7c7d0; font-size: 13px; }
-main { flex: 1; display: grid; place-items: center; padding: 24px; }
-.painel { width: 100%; max-width: 440px; background: var(--creme); color: var(--texto); border-radius: 12px; padding: 36px; }
-.rotulo { font-size: 11px; letter-spacing: 1.5px; color: #795619; }
-h1 { font: normal 34px Georgia, serif; margin: 12px 0; }
-.descricao { color: var(--suave); line-height: 1.5; margin-bottom: 28px; }
-label { display: block; font-size: 14px; font-weight: bold; margin: 18px 0 8px; }
-input { width: 100%; padding: 13px; border: 1px solid var(--borda); border-radius: 6px; background: #fffdf8; color: var(--texto); font: inherit; }
-.campo-senha { position: relative; }
-.campo-senha input { padding-right: 48px; }
-#mostrar-senha { position: absolute; right: 5px; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 40px; height: 40px; border: 0; background: transparent; color: var(--suave); }
-[hidden] { display: none; }
-button { font: inherit; cursor: pointer; }
-a:not(.logo) { color: #795619; font-size: 14px; }
-.esqueceu { display: block; text-align: right; margin-top: 12px; }
-.entrar { width: 100%; padding: 14px; background: var(--dourado); color: var(--azul-escuro); border: 0; border-radius: 6px; font-weight: bold; }
-.entrar:hover { background: #f0d39a; }
-.entrar:disabled { opacity: .65; cursor: wait; }
-#mensagem { color: #9a372c; font-size: 14px; line-height: 1.4; }
-nav { text-align: center; margin-top: 24px; }
-footer { text-align: center; padding: 20px; color: #b7c7d0; font-size: 12px; }
-:focus-visible { outline: 3px solid #b17e28; outline-offset: 3px; }
-@media (max-width: 480px) { header { padding: 20px 24px; } main { padding: 16px; } .painel { padding: 25px; } h1 { font-size: 29px; } }
+body { margin:0; min-height:100vh; min-height:100dvh; display:grid; grid-template-columns:minmax(0, 46%) minmax(0, 1fr); background:var(--gradiente-fundo); color:var(--texto); font-family:var(--fonte-corpo); }
+.visual { position:relative; min-height:100%; display:flex; align-items:flex-end; padding:clamp(24px,5vw,72px); background:linear-gradient(180deg,rgba(8,12,32,.08) 35%,rgba(8,12,32,.92) 100%),url('../assets/imagens/aguas-vivas-lilas.jpg') center / cover no-repeat; border-right:1px solid var(--borda); }
+.visual-texto h2 { font:normal clamp(28px,3.5vw,54px)/1.15 var(--fonte-titulo); margin:0 0 12px; color:var(--texto); }
+.visual-texto p { color:var(--phlox); line-height:1.5; margin:0; }
+.autenticacao { min-width:0; display:flex; flex-direction:column; min-height:100vh; min-height:100dvh; }
+header { padding:28px clamp(24px,5vw,64px); }
+.logo { font:bold 46px var(--fonte-titulo); color:var(--texto); text-decoration:none; }
+.logo span { color:var(--phlox); }
+header p { margin:5px 0; color:var(--texto-secundario); font-size:13px; }
+main { flex:1; display:grid; place-items:center; padding:24px; }
+.painel { width:100%; max-width:460px; background:var(--superficie); border:1px solid var(--borda); border-radius:var(--raio-grande); padding:clamp(24px,4vw,40px); box-shadow:var(--sombra-card); }
+.rotulo { font-size:11px; letter-spacing:1.5px; color:var(--phlox); }
+h1 { font:normal clamp(28px,3vw,36px)/1.2 var(--fonte-titulo); margin:12px 0; }
+.descricao { color:var(--texto-secundario); line-height:1.5; margin-bottom:28px; }
+label { display:block; font-size:14px; font-weight:bold; margin:18px 0 8px; }
+input { width:100%; padding:13px; min-height:46px; border:1px solid var(--borda); border-radius:var(--raio-medio); background:var(--sidebar); color:var(--texto); font:inherit; }
+input::placeholder { color:var(--texto-secundario); }
+.campo-senha { position:relative; }
+.campo-senha input { padding-right:48px; }
+#mostrar-senha { position:absolute; right:5px; top:50%; transform:translateY(-50%); display:grid; place-items:center; width:40px; height:40px; border:0; background:transparent; color:var(--periwinkle); }
+[hidden] { display:none !important; }
+button { font:inherit; cursor:pointer; }
+a:not(.logo) { color:var(--phlox); font-size:14px; text-underline-offset:3px; }
+.esqueceu { display:block; text-align:right; margin-top:12px; }
+.entrar { width:100%; min-height:48px; padding:14px; background:var(--phlox); color:var(--fundo); border:0; border-radius:var(--raio-medio); font-weight:bold; transition:background var(--transicao-rapida); }
+.entrar:hover { background:#ddc7ff; }
+.entrar:disabled { opacity:.65; cursor:wait; }
+#mensagem { color:var(--erro); font-size:14px; line-height:1.4; margin:16px 0; }
+nav { text-align:center; margin-top:24px; padding-top:20px; border-top:1px solid var(--borda); }
+footer { text-align:center; padding:20px; color:var(--texto-secundario); font-size:12px; }
+:focus-visible { outline:2px solid var(--phlox); outline-offset:3px; }
+@media(max-width:768px) { body { display:block; } .visual { min-height:190px; padding:24px; background-position:center 35%; border-right:0; border-bottom:1px solid var(--borda); } .autenticacao { min-height:0; } header { padding:20px 24px 0; } main { padding:20px 16px; } }
+@media(prefers-reduced-motion:reduce) { * { transition:none !important; } }
+/* Bloqueio de rolagem no Login */
+@media (min-width: 769px) and (min-height: 700px) {
+    html,
+    body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+    }
+
+    body {
+        height: 100dvh;
+    }
+}
+/* Ajuste vertical do formulário de login */
+@media (min-width: 769px) and (min-height: 700px) {
+    main form {
+        margin-top: 0;
+    }
+
+    main {
+        padding-top: 0;
+        padding-bottom: 40px;
+    }
+}

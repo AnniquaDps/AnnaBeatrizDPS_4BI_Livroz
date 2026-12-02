@@ -4,7 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Céu | livroz.</title>
+    <link rel="stylesheet" href="../assets/css/tema.css">
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/sidebar.css">
+    <link rel="stylesheet" href="../assets/css/componentes.css">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../assets/css/responsivo.css">
+    <script src="../assets/js/sidebar.js" defer></script>
     <script src="script.js" defer></script>
 </head>
 <body>
@@ -14,9 +20,9 @@
             <a href="../lar/index.html">Lar</a>
             <a href="../estante/index.html">Estante</a>
             <a href="index.html" aria-current="page">Céu</a>
-            <span class="indisponivel">Estatísticas <small>Em breve</small></span>
-            <span class="indisponivel">Objetivos <small>Em breve</small></span>
-            <span class="indisponivel">Empréstimos <small>Em breve</small></span>
+            <a href="../estatisticas/index.html">Estatísticas</a>
+            <a href="../objetivos/index.html">Objetivos</a>
+            <a href="../emprestimos/index.html">Empréstimos</a>
             <a href="../arquivados/index.html">Arquivados</a>
         </nav>
         <button id="sair" type="button">Sair da conta</button>
@@ -26,13 +32,13 @@
             <header class="topo">MINHA BIBLIOTECA / CÉU</header>
             <section class="cabecalho">
                 <div><p class="rotulo">SEUS DESEJOS LITERÁRIOS</p><h1>Meu Céu.</h1><p>Guarde as histórias que deseja ler ou possuir.</p></div>
-                <a class="botao" href="../livro/index.html?destino=ceu">+ Adicionar desejo</a>
+                <a class="btn btn-destaque" href="../cadastro-livro/index.html?destino=ceu">+ Adicionar desejo</a>
             </section>
-            <section aria-label="Busca e ordenação" class="filtros">
-                <label>Buscar livro<input id="busca" type="search" placeholder="Título ou autor"></label>
-                <label>Ordenar por<select id="ordem"><option value="titulo">Título (A–Z)</option><option value="autor">Autor (A–Z)</option><option value="recente">Cadastro mais recente</option><option value="antigo">Cadastro mais antigo</option></select></label>
-                <label>Formato<select id="formato"><option value="todos">Todos</option><option value="fisico">Físico</option><option value="virtual">Virtual</option></select></label>
-                <label>Desejo<select id="desejo"><option value="todos">Todos</option><option value="ler">Quero ler</option><option value="comprar">Quero comprar</option><option value="ambos">Ambos</option><option value="nenhum">Sem marcador</option></select></label>
+            <section aria-label="Busca e ordenação" class="filtros filtros-ceu">
+                <label class="campo">Buscar livro<input id="busca" type="search" placeholder="Título ou autor"></label>
+                <label class="campo">Ordenar por<select id="ordem"><option value="titulo">Título (A–Z)</option><option value="autor">Autor (A–Z)</option><option value="recente">Cadastro mais recente</option><option value="antigo">Cadastro mais antigo</option></select></label>
+                <label class="campo">Formato<select id="formato"><option value="todos">Todos</option><option value="fisico">Físico</option><option value="virtual">Virtual</option></select></label>
+                
             </section>
             <div class="resumo"><p id="total" aria-live="polite"></p><button id="recarregar" type="button" hidden>Tentar novamente</button></div>
             <p id="mensagem" role="status">Carregando livros...</p>
@@ -43,7 +49,7 @@
             </section>
             <template id="modelo-livro">
                 <article class="livro">
-                    <a class="link-livro"><div class="capa"><span>Sem capa</span><img alt="" hidden></div><div class="dados"><h3></h3><p class="autor"></p><p class="detalhes"></p><div class="marcadores"></div></div></a>
+                    <a class="link-livro"><div class="capa"><span>Sem capa</span><img alt="" hidden></div><div class="dados"><h3></h3><p class="autor"></p><p class="detalhes"></p></div></a>
                     <a class="mover">Mover para a Estante →</a>
                 </article>
             </template>

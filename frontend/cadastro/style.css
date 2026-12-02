@@ -1,0 +1,70 @@
+/* LIVROZ — Cadastro | Oceano Bioluminescente */
+* { box-sizing: border-box; }
+body { margin:0; min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; color:var(--texto); font:15px/1.4 var(--fonte-corpo); background:var(--fundo); }
+body::before { content:""; position:fixed; inset:0; z-index:-1; background:linear-gradient(180deg, #080c20 0%, rgba(8,12,32,.94) 12%, rgba(14,21,94,.65) 34%, rgba(8,12,32,.28) 68%, rgba(8,12,32,.18) 100%),url('../assets/imagens/aguas-vivas-cadastro.jpg') center / cover no-repeat, url('../assets/imagens/aguas-vivas-lilas.jpg') center / cover no-repeat; }
+body { isolation:isolate; }
+main { flex:1; display:grid; place-items:center; padding:24px 16px; }
+.painel { width:100%; max-width:480px; padding:clamp(20px,3vw,32px); background:rgba(16,22,47,.85); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border:1px solid rgba(202,169,243,.38); border-radius:var(--raio-grande); box-shadow:0 16px 60px rgba(0,0,0,.4),0 0 36px rgba(121,151,230,.16); overflow-wrap:anywhere; }
+header { text-align:center; margin-bottom:18px; }
+.logo { font:bold 40px/1 var(--fonte-titulo); color:var(--texto); text-decoration:none; }
+.logo span { color:var(--phlox); }
+header p { margin:5px 0 0; color:var(--texto-secundario); font-size:12px; }
+.rotulo { font-size:10px; letter-spacing:1.5px; color:var(--phlox); margin:0 0 5px; }
+.etapa { font-size:12px; color:var(--periwinkle); margin:0 0 8px; }
+h1 { font:normal 30px/1.15 var(--fonte-titulo); margin:8px 0; }
+.descricao { color:var(--texto-secundario); margin:0 0 14px; }
+label { display:block; font-size:13px; font-weight:bold; margin:10px 0 5px; }
+input { width:100%; min-height:42px; padding:10px 12px; border:1px solid var(--borda); border-radius:10px; background:var(--superficie-ativa); color:var(--texto); font:inherit; }
+input::placeholder { color:var(--texto-secundario); }
+.campo-senha { position:relative; }
+.campo-senha input { padding-right:48px; }
+.mostrar-senha { position:absolute; right:4px; top:50%; transform:translateY(-50%); display:grid; place-items:center; width:40px; height:40px; border:0; background:transparent; color:var(--periwinkle); }
+[hidden] { display:none !important; }
+button { font:inherit; cursor:pointer; }
+a:not(.logo) { color:var(--phlox); font-size:14px; text-underline-offset:3px; }
+.entrar { width:100%; min-height:44px; padding:11px; background:var(--phlox); color:var(--fundo); border:0; border-radius:10px; font-weight:bold; }
+.entrar:hover { background:#ddc7ff; }
+button:disabled { opacity:.65; cursor:not-allowed; }
+.ajuda { font-size:12px; color:var(--texto-secundario); margin:5px 0; }
+.mensagem { color:var(--erro); font-size:13px; margin:10px 0; }
+.mensagem:empty { margin:10px 0 0; }
+.mensagem.sucesso { color:var(--sucesso); }
+.acoes { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; margin-top:14px; }
+.secundario { background:none; border:0; padding:6px 0; color:var(--phlox); text-decoration:underline; }
+#codigo { font-size:24px; letter-spacing:8px; text-align:center; }
+#tempo { font-weight:bold; font-variant-numeric:tabular-nums; }
+nav { text-align:center; margin-top:16px; padding-top:12px; border-top:1px solid var(--borda); }
+footer { text-align:center; padding:8px 16px 14px; color:var(--texto); font-size:11px; text-shadow:0 1px 4px #080c20; }
+:focus-visible { outline:2px solid var(--phlox); outline-offset:3px; }
+@media(min-width:769px) and (max-height:800px) { main { padding:14px 16px; } .painel { padding:20px 28px; } header { margin-bottom:10px; } .logo { font-size:34px; } label { margin-top:8px; } }
+@media(max-width:480px) { main { padding:18px 12px; } .painel { padding:20px; } input { font-size:16px; } }
+
+/* Marca independente e mergulho gradual no oceano. */
+.marca-cadastro { text-align:left; margin:0; padding:28px clamp(20px,4vw,64px) 0; }
+.marca-cadastro .logo { font-size:46px; }
+main { min-width:0; padding:20px 16px 28px; }
+@media (min-width: 1000px) and (min-height: 740px) {
+    .marca-cadastro { position:absolute; top:0; left:0; z-index:1; }
+    main { padding:28px 16px; }
+}
+@media (max-width: 999px), (max-height: 739px) {
+    .marca-cadastro { padding:20px 24px 0; }
+    .marca-cadastro .logo { font-size:36px; }
+    main { padding:16px 12px 24px; }
+}
+
+/* Etapa 2 — confirmação do Gmail, sem alterar a lógica do formulário. */
+.painel:has(#form-verificacao:not([hidden])) { max-width:480px; text-align:center; }
+.painel:has(#form-verificacao:not([hidden])) .etapa { display:inline-block; padding:5px 12px; border:1px solid var(--borda); border-radius:999px; }
+.verificacao-destino { margin:20px 0; padding:18px 12px; border:1px solid var(--borda); border-radius:14px; background:rgba(37,52,85,.55); }
+.verificacao-destino svg { color:var(--phlox); }
+.verificacao-destino p { margin:8px 0 0; }
+#email-enviado { display:block; color:var(--phlox); overflow-wrap:anywhere; }
+#form-verificacao label { margin:18px 0 10px; }
+#codigo { min-height:64px; font: bold clamp(24px,5vw,32px)/1.2 var(--fonte-corpo); letter-spacing:.28em; padding:12px 4px 12px .28em; border:1px solid var(--periwinkle); background:rgba(37,52,85,.85); box-shadow:0 0 20px rgba(121,151,230,.12); }
+#codigo::placeholder { color:var(--texto-secundario); opacity:.65; }
+.validade-codigo { color:var(--texto-secundario); font-size:13px; margin:14px 0; }
+#tempo { color:var(--phlox); }
+#form-verificacao .acoes { justify-content:center; gap:12px; }
+#form-verificacao .secundario { padding:10px 14px; border:1px solid var(--borda); border-radius:10px; text-decoration:none; }
+#form-verificacao .secundario:hover:not(:disabled) { background:var(--superficie-ativa); }

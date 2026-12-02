@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperar senha | LIVROZ</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header><a class="logo" href="../login/index.html">livroz<span>.</span></a><p>Sua biblioteca pessoal</p></header>
+    <main>
+        <section class="painel" aria-labelledby="titulo">
+            <p class="rotulo">SUA BIBLIOTECA PARTICULAR</p>
+            <p class="etapa" id="etapa">Etapa 1 de 3</p>
+            <h1 id="titulo" tabindex="-1">Recupere sua senha.</h1>
+            <p class="descricao" id="descricao">Informe o Gmail associado à sua conta.</p>
+            <form id="form-email">
+                <label for="email">Gmail *</label>
+                <input type="email" id="email" autocomplete="email" required placeholder="seu@gmail.com">
+                <p class="mensagem" id="mensagem-email" role="status"></p>
+                <button class="entrar" type="submit">Enviar código</button>
+            </form>
+            <form id="form-codigo" hidden>
+                <p>Se houver uma conta associada a <strong id="email-enviado"></strong>, você receberá um código.</p>
+                <p class="ajuda">Confira também a pasta de spam.</p>
+                <label for="codigo">Código de verificação *</label>
+                <input id="codigo" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required placeholder="000000">
+                <p class="ajuda">Validade: <span id="tempo">--:--</span></p>
+                <p class="mensagem" id="mensagem-codigo" role="status"></p>
+                <button class="entrar" type="submit">Verificar código</button>
+                <div class="acoes">
+                    <button type="button" class="secundario" id="voltar">Alterar Gmail</button>
+                    <button type="button" class="secundario" id="reenviar">Reenviar código</button>
+                </div>
+            </form>
+            <form id="form-senha" hidden>
+                <label for="senha">Nova senha *</label>
+                <div class="campo-senha">
+                    <input type="password" id="senha" name="senha" autocomplete="new-password" minlength="8" required aria-describedby="ajuda-senha">
+                    <button type="button" class="mostrar-senha" data-campo="senha" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M3 3l18 18" hidden/></svg></button>
+                </div>
+                <p class="ajuda" id="ajuda-senha">Use pelo menos 8 caracteres (até 72 bytes).</p>
+                <label for="confirmacao">Confirme a nova senha *</label>
+                <div class="campo-senha">
+                    <input type="password" id="confirmacao" name="confirmacao" autocomplete="new-password" required>
+                    <button type="button" class="mostrar-senha" data-campo="confirmacao" aria-label="Mostrar confirmação de senha" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M3 3l18 18" hidden/></svg></button>
+                </div>
+                <p class="ajuda">Tempo para redefinir: <span id="tempo-senha">--:--</span></p>
+                <p class="mensagem" id="mensagem-senha" role="status"></p>
+                <button class="entrar" type="submit">Redefinir senha</button>
+                <button class="secundario" type="button" id="reiniciar">Recomeçar recuperação</button>
+            </form>
+            <section id="sucesso" hidden>
+                <p class="mensagem sucesso" role="status">Sua senha foi alterada com sucesso.</p>
+                <a class="entrar link-entrar" href="../login/index.html">Entrar com nova senha</a>
+            </section>
+            <nav id="nav-login" aria-label="Login"><a href="../login/index.html">Voltar ao Login</a></nav>
+        </section>
+    </main>
+    <footer>LIVROZ · Nome completo · Turma · 2026</footer>
+</body>
+</html>

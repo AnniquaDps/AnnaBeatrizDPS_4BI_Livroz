@@ -1,0 +1,420 @@
+
+/* =========================================
+   LIVROZ — RESPONSIVIDADE
+   Oceano bioluminescente
+========================================= */
+
+/* ELEMENTOS EXCLUSIVOS DO MOBILE */
+
+.menu-mobile,
+.menu-overlay {
+    display: none;
+}
+
+
+/* =========================================
+   01. MONITORES GRANDES
+========================================= */
+
+@media (min-width: 1600px) {
+
+    :root {
+        --sidebar-largura: 260px;
+    }
+
+    main {
+        padding: 48px;
+    }
+}
+
+
+/* =========================================
+   02. NOTEBOOKS E TABLETS
+========================================= */
+
+@media (max-width: 1200px) {
+
+    :root {
+        --sidebar-largura: 220px;
+        --espaco-xxl: 36px;
+    }
+
+    main {
+        padding: 28px;
+    }
+
+    .sidebar {
+        padding: 24px 12px;
+        gap: 24px;
+    }
+
+    .card,
+    .painel {
+        padding: 20px;
+    }
+}
+
+
+/* =========================================
+   03. TABLETS MENORES
+========================================= */
+
+@media (max-width: 992px) {
+
+    main {
+        padding: 24px;
+    }
+
+    .form-grid {
+        gap: 16px;
+    }
+
+    .card-cabecalho {
+        gap: 12px;
+    }
+
+    .sidebar nav {
+        gap: 18px;
+    }
+
+    .topo {
+        margin-bottom: 24px;
+    }
+}
+
+
+/* =========================================
+   04. CELULARES
+========================================= */
+
+@media (max-width: 768px) {
+
+    :root {
+        --sidebar-largura: 280px;
+
+        --espaco-lg: 20px;
+        --espaco-xl: 24px;
+        --espaco-xxl: 32px;
+    }
+
+    body:has(> .sidebar) {
+        display: block;
+    }
+
+    body {
+        background-attachment: scroll;
+    }
+
+    .conteudo {
+        width: 100%;
+        min-height: 100dvh;
+    }
+
+    main {
+        width: 100%;
+        padding: 20px 16px;
+    }
+
+    /* TIPOGRAFIA */
+
+    h1 {
+        font-size: 32px;
+    }
+
+    h2 {
+        font-size: 25px;
+    }
+
+    h3 {
+        font-size: 20px;
+    }
+
+    /* CABEÇALHO MOBILE */
+
+    .menu-mobile {
+        position: sticky;
+        top: 0;
+        z-index: 90;
+
+        display: flex;
+        align-items: center;
+        gap: 16px;
+
+        min-height: 64px;
+        padding: 12px 16px;
+
+        background: rgba(16, 22, 47, 0.95);
+        border-bottom: 1px solid var(--borda);
+
+        backdrop-filter: blur(12px);
+    }
+
+    .menu-mobile-logo {
+        font-family: var(--fonte-titulo);
+        font-size: 28px;
+        font-weight: bold;
+        letter-spacing: -1px;
+
+        color: var(--texto);
+    }
+
+    .menu-mobile-logo span {
+        color: var(--phlox);
+    }
+
+    .menu-mobile-toggle {
+        display: grid;
+        place-items: center;
+
+        width: 44px;
+        height: 44px;
+
+        background: var(--superficie);
+        border: 1px solid var(--borda);
+        border-radius: var(--raio-medio);
+
+        color: var(--periwinkle);
+    }
+
+    .menu-mobile-toggle svg {
+        width: 23px;
+        height: 23px;
+    }
+
+    /* MENU LATERAL DESLIZANTE */
+
+    .sidebar,
+    body.menu-recolhido .sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+
+        width: min(280px, 85vw);
+        height: 100dvh;
+
+        padding: 24px 16px;
+        gap: 24px;
+
+        transform: translateX(-100%);
+        visibility: hidden;
+
+        transition:
+            transform var(--transicao),
+            visibility var(--transicao);
+
+        z-index: 110;
+    }
+
+    body.menu-mobile-aberto .sidebar {
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+    /* RESTAURA O MENU COMPLETO NO MOBILE */
+
+    body.menu-recolhido .sidebar .logo {
+        display: inline-block;
+    }
+
+    body.menu-recolhido .sidebar header p,
+    body.menu-recolhido .menu-titulo {
+        display: block;
+    }
+
+    body.menu-recolhido .menu-texto,
+    body.menu-recolhido .indisponivel small {
+        display: inline;
+    }
+
+    body.menu-recolhido .sidebar nav a,
+    body.menu-recolhido .sidebar nav .indisponivel,
+    body.menu-recolhido .sidebar #sair {
+        justify-content: flex-start;
+        padding: 11px 12px;
+    }
+
+    body.menu-recolhido .menu-icone {
+        width: 19px;
+        height: 19px;
+    }
+
+    .sidebar .sidebar-toggle,
+    body.menu-recolhido .sidebar .sidebar-toggle {
+        margin: 0 0 12px auto;
+    }
+
+    /* RESTAURA AS ÁGUAS-VIVAS NO MOBILE */
+
+    body.menu-recolhido .sidebar {
+        background-image:
+            linear-gradient(
+                to bottom,
+                var(--sidebar) 0%,
+                var(--sidebar) 45%,
+                rgba(16, 22, 47, 0.90) 60%,
+                rgba(16, 22, 47, 0.45) 85%,
+                rgba(16, 22, 47, 0.65) 100%
+            ),
+            url("../imagens/aguas-vivas-azuis.jpg");
+
+        background-size: cover;
+        background-position: center bottom;
+        background-repeat: no-repeat;
+    }
+
+    /* FUNDO ATRÁS DO MENU ABERTO */
+
+    .menu-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 105;
+
+        display: block;
+
+        background: rgba(8, 12, 32, 0.75);
+        backdrop-filter: blur(4px);
+
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        transition: var(--transicao);
+    }
+
+    body.menu-mobile-aberto .menu-overlay {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    body.menu-mobile-aberto {
+        overflow: hidden;
+    }
+
+    /* COMPONENTES */
+
+    .card,
+    .painel {
+        padding: 18px;
+        border-radius: 16px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .formulario {
+        gap: 18px;
+    }
+
+    .campo input,
+    .campo select,
+    .campo textarea,
+    .input,
+    .busca input {
+        font-size: 16px;
+    }
+
+    .btn {
+        min-height: 44px;
+    }
+
+    .card-cabecalho {
+        align-items: flex-start;
+    }
+
+    .card-rodape .btn {
+        flex: 1 1 auto;
+    }
+
+    .filtros {
+        gap: 6px;
+    }
+
+    .filtro {
+        min-height: 44px;
+        padding: 8px 12px;
+    }
+
+    .estado-vazio {
+        min-height: 220px;
+        padding: 24px 16px;
+    }
+
+    .estado-vazio img {
+        width: 100px;
+    }
+
+    footer {
+        padding: 20px 16px;
+        text-align: center;
+    }
+}
+
+
+/* =========================================
+   05. CELULARES PEQUENOS
+========================================= */
+
+@media (max-width: 480px) {
+
+    main {
+        padding: 16px 12px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+
+    .card,
+    .painel {
+        padding: 16px;
+    }
+
+    .card-cabecalho {
+        flex-direction: column;
+    }
+
+    .card-cabecalho > .btn {
+        width: 100%;
+    }
+
+    .card-rodape {
+        flex-direction: column;
+    }
+
+    .card-rodape .btn {
+        width: 100%;
+    }
+
+    .topo {
+        font-size: 10px;
+        gap: 8px;
+    }
+}
+
+
+/* =========================================
+   06. DISPOSITIVOS TOUCH
+========================================= */
+
+@media (hover: none) {
+
+    .card-interativo:hover {
+        transform: none;
+        box-shadow: var(--sombra-suave);
+    }
+
+    .estrela {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .favorito {
+        width: 44px;
+        height: 44px;
+    }
+}

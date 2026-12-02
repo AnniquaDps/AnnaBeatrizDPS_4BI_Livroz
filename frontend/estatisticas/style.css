@@ -1,0 +1,26 @@
+/* Estatísticas — Oceano Bioluminescente. Escopo local. */
+.estatisticas-topo { padding:clamp(24px,4vw,48px); border:1px solid var(--borda); border-radius:var(--raio-grande); background:radial-gradient(ellipse at top right,#253455 0%,#0e155e 48%,#10162f 100%); margin-bottom:32px; }
+.estatisticas-topo h1 { margin:8px 0 12px; }
+.estatisticas-topo p:last-child { color:var(--texto-secundario); margin:0; }
+.estatisticas > section { margin-top:32px; }
+.periodo-controles { display:flex; align-items:flex-end; flex-wrap:wrap; gap:12px; margin:16px 0; }
+.periodo-campo { display:grid; gap:6px; flex:1; max-width:320px; min-width:min(100%,180px); }
+.periodo-campo label { color:var(--texto-secundario); font-size:13px; }
+#periodo { width:100%; background:var(--sidebar); color:var(--texto); border:1px solid var(--borda); border-radius:var(--raio-medio); padding:10px 14px; min-height:44px; }
+#atualizar { min-height:44px; }
+#intervalo,#mensagem { color:var(--texto-secundario); font-size:13px; margin:6px 0; }
+.estatisticas .indicadores { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:16px; margin-top:16px; }
+.estatisticas .indicadores article { min-width:0; padding:22px; background:var(--superficie); border:1px solid var(--borda); border-radius:var(--raio-grande); box-shadow:var(--sombra-suave); display:flex; flex-direction:column; gap:10px; }
+.estatisticas .indicadores h3 { color:var(--texto-secundario); font:600 14px/1.4 var(--fonte-corpo); margin:0; }
+.estatisticas .indicadores strong { display:block; color:var(--phlox); font-size:clamp(24px,2.5vw,36px); line-height:1.25; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.estatisticas .indicadores p { color:var(--texto-secundario); font-size:13px; margin:0; }
+#indicadores article:nth-child(4),#indicadores article:nth-child(5) { border-color:#40527d; background:linear-gradient(145deg,#151f3d,#202d58); }
+#segundos_leitura { font-size:clamp(20px,2vw,29px); }
+#sequencias { grid-template-columns:repeat(2,minmax(0,1fr)); }
+#sequencias article { background:linear-gradient(135deg,#151f3d,#0e155e); }
+.estatisticas .observacao { color:var(--texto-secundario); font-size:13px; border-left:2px solid var(--periwinkle); padding:12px 16px; margin:24px 0; background:var(--sidebar); border-radius:0 8px 8px 0; }
+.estatisticas .frequencia .grafico-trilho { height:12px; }
+.estatisticas .frequencia .grafico-linha { padding:4px 0; }
+.estatisticas .preferencias .pref-bloco { border-radius:var(--raio-medio); }
+.estatisticas .preferencias .pref-rotulo strong { color:var(--phlox); }
+@media(max-width:600px) { #sequencias { grid-template-columns:1fr; } .estatisticas .indicadores article { padding:16px; } .periodo-campo { max-width:none; } }

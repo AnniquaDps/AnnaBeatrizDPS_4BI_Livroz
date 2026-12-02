@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Cadastrar livro | livroz.</title><link rel="stylesheet" href="../assets/css/tema.css"><link rel="stylesheet" href="../assets/css/base.css"><link rel="stylesheet" href="../assets/css/sidebar.css"><link rel="stylesheet" href="../assets/css/componentes.css"><link rel="stylesheet" href="../assets/css/autocomplete.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="../assets/css/responsivo.css"><script src="../assets/js/sidebar.js" defer></script><script src="../assets/js/autocomplete.js" defer></script><script src="script.js" defer></script></head>
+<body>
+<aside class="sidebar">
+        <header><a class="logo" href="../lar/index.html">livroz<span>.</span></a><p>Sua biblioteca pessoal</p></header>
+        <nav aria-label="Menu principal">
+            <a href="../lar/index.html">Lar</a>
+            <a href="../estante/index.html">Estante</a>
+            <a href="../ceu/index.html">Céu</a>
+            <a href="../estatisticas/index.html">Estatísticas</a>
+            <a href="../objetivos/index.html">Objetivos</a>
+            <a href="../emprestimos/index.html">Empréstimos</a>
+            <a href="../arquivados/index.html">Arquivados</a>
+        </nav>
+        <button id="sair" type="button">Sair da conta</button>
+    </aside>
+<div class="conteudo"><main>
+<header class="topo">MINHA BIBLIOTECA / CADASTRAR LIVRO</header>
+<section class="cabecalho"><div><p class="rotulo">UMA NOVA HISTÓRIA</p><h1>Cadastrar livro.</h1><p>Adicione uma edição à sua biblioteca pessoal.</p></div></section>
+<p class="descricao">* Campos obrigatórios. Preencha os demais conforme as informações disponíveis.</p>
+<p id="estado-catalogo" role="status"></p><button type="button" id="recarregar-catalogo" class="secundario" hidden>Atualizar catálogo</button><form id="cadastro">
+<section class="painel"><h2>1. Obra</h2><p class="descricao">Vincule a edição a uma obra nova ou existente.</p>
+<label>Obra *<select id="tipo-obra"><option value="nova">Criar nova obra</option><option value="existente">Selecionar obra existente</option></select></label>
+<div id="obra-existente" hidden><label>Obra cadastrada *<select id="id-obra" disabled><option value="">Selecione uma obra</option></select></label><p id="estado-obras" role="status"></p><button type="button" id="recarregar-obras" class="secundario">Atualizar obras</button></div>
+<div id="obra-nova" class="campos"><label>Título da obra *<input id="obra-titulo" required></label><div><label>Autores (opcional)<select id="autores" multiple size="5"></select></label><small>Pesquise e selecione quantos desejar.</small><button type="button" class="secundario" data-catalogo="autores">+ Novo autor</button></div><div><label>Categorias (opcional)<select id="categorias" multiple size="5"></select></label><small>Ctrl + clique para selecionar várias.</small><button type="button" class="secundario" data-catalogo="categorias">+ Nova categoria</button></div><label class="largo">Descrição da obra<textarea id="obra-descricao" rows="3"></textarea></label></div>
+</section>
+<section class="painel"><h2>2. Dados da edição</h2><div class="dados-edicao"><div class="campos"><label class="largo">Título da edição *<input id="titulo" required></label><div><label>Editora<select id="editora"><option value="">Não informada</option></select></label><button type="button" class="secundario" data-catalogo="editoras">+ Nova editora</button></div><label>ISBN<input id="isbn"></label><label>Idioma<input id="idioma"></label><label>Ano de publicação<input id="ano" type="number" min="1" max="2147483647" step="1"></label><label>Edição<input id="edicao"></label><label>Total de páginas<input id="paginas" type="number" min="1" max="2147483647" step="1"></label><label class="largo">URL da capa<input id="capa" type="url" placeholder="https://..."></label><label class="largo">Ou selecione uma imagem do computador<input id="arquivo-capa" type="file" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG ou WebP, até 5 MB.</small></label><label class="largo">Descrição da edição<textarea id="descricao" rows="4"></textarea></label></div><div class="preview"><div id="preview-capa">Sem capa<img id="imagem-capa" alt="Prévia da capa" hidden></div><p>Prévia da capa</p></div></div></section>
+<section class="painel"><h2>3. Organização</h2><div class="campos"><label>Destino *<select id="destino" required><option value="">Selecione</option><option value="estante">Estante — já possuo</option><option value="ceu">Céu — desejo possuir ou ler</option></select></label><label>Formato *<select id="formato" required><option value="">Selecione</option><option value="fisico">Físico</option><option value="virtual">Virtual</option></select></label></div></section>
+<section class="painel" id="exemplares" hidden><h2>4. Exemplares físicos</h2><p class="descricao">Cadastre pelo menos uma cópia ativa. O código único será gerado pelo servidor.</p><div id="lista-exemplares"></div><button type="button" class="secundario" id="adicionar">+ Adicionar exemplar</button></section>
+<p id="mensagem" role="status" aria-live="polite"></p><div class="acoes"><a id="cancelar" class="secundario" href="../lar/index.html">Cancelar</a><button type="submit" class="botao" id="salvar">Cadastrar livro</button></div>
+</form></main><footer>LIVROZ · Nome completo · Turma · 2026</footer></div></body></html>
